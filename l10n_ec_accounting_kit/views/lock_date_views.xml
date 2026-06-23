@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Add Lock Dates section to Accounting Settings -->
+    <record id="view_account_config_lock_dates" model="ir.ui.view">
+        <field name="name">res.config.settings.lock.dates</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="Accounting Lock Dates" name="lock_dates_setting">
+                    <setting string="Lock Date"
+                             help="Set the lock date to prevent editing old journal entries.">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label for="fiscalyear_lock_date" string="Lock All" class="col-lg-4 o_light_label"/>
+                                <field name="fiscalyear_lock_date" class="oe_inline"/>
+                            </div>
+                            <div class="row mt-1">
+                                <label for="tax_lock_date" string="Tax Lock Date" class="col-lg-4 o_light_label"/>
+                                <field name="tax_lock_date" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,11 @@
+/* VN Accounting - Financial Report Styling */
+
+/* Bold header rows (summary / group totals) */
+.o_list_table .o_data_row.text-bf td {
+    font-weight: bold !important;
+}
+
+/* Level-based indentation for hierarchical reports */
+.o_list_table .o_data_cell[name="name"] {
+    white-space: nowrap;
+}

@@ -1,0 +1,2807 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_ec_accounting_kit
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-20 22:38+0000\n"
+"PO-Revision-Date: 2026-06-20 22:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/wizard/bank_statement_import.py:0
+msgid ""
+"\n"
+"... and %d more errors"
+msgstr "... y %d errores más"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "&gt;120 ngày"
+msgstr ">120 ngày"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_aged
+msgid "0-30 days"
+msgstr "0-30 días"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "0-30 ngày"
+msgstr "0-30 días"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_aged
+msgid "31-60 days"
+msgstr "31-60 días"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "31-60 ngày"
+msgstr "31-60 días"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_aged
+msgid "61-90 days"
+msgstr "61-90 días"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "61-90 ngày"
+msgstr "61-90 ngáy"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_aged
+msgid "91-120 days"
+msgstr "91-120 días"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "91-120 ngày"
+msgstr "91-120 ngáy"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid ""
+"<strong>Giám đốc</strong><br/>\n"
+"                        <i style=\"font-size: 10px;\">(Ký, họ tên, đóng dấu)</i>\n"
+"                        <br/><br/><br/><br/>"
+msgstr ""
+"<strong>Giám đốc</strong><br/>\n"
+"                        <i style=\"font-size: 10px;\">(Ký, họ tên, đóng dấu)</i>\n"
+"                        <br/>><br/><br/><br/>"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid ""
+"<strong>Kế toán trưởng</strong><br/>\n"
+"                        <i style=\"font-size: 10px;\">(Ký, họ tên)</i>\n"
+"                        <br/><br/><br/><br/>"
+msgstr ""
+"<strong>Kế toán trưởng</strong><br/>\n"
+"                        <i style=\"font-size: 10px;\">(Ký, họ tên)</i>\n"
+"                        <br/>><br/><br/><br/>"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid ""
+"<strong>Người lập</strong><br/>\n"
+"                        <i style=\"font-size: 10px;\">(Ký, họ tên)</i>\n"
+"                        <br/><br/><br/><br/>"
+msgstr ""
+"<strong>Người lập</strong><br/>\n"
+"                        <i style=\"font-size: 10px;\">(Ký, họ tên)</i>\n"
+"                        <br/>><br/><br/><br/>"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_statement_import_form
+msgid ""
+"<strong>Note:</strong> Amount supports formats: 1.234.567 or 1234567 or "
+"(1234.56) for negative numbers"
+msgstr ""
+"<strong>Nota:</strong> La cantidad admite formatos: 1.234.567 o 1234567 o "
+"(1234.56) para números negativos"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_statement_import_form
+msgid "<strong>Required CSV format:</strong>"
+msgstr "<strong>Formato CSV requerido:</strong>"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_reconciliation_wizard_form
+msgid ""
+"<strong>Results:</strong>\n"
+"                        Matched"
+msgstr ""
+"<strong>Resultados:</strong>\n"
+"                        emparejado"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_aged
+msgid ">120 days"
+msgstr ">120 días"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_vn_prepaid_expense__prepaid_account_id
+msgid "Account 242 - Prepaid Expense"
+msgstr "Cuenta 242 - Gasto prepago"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__account_code
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__account_code
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_general_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_partner_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_pl_bs
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_trial_balance
+msgid "Account Code"
+msgstr "Código de cuenta"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_trial_balance
+msgid "Account Name"
+msgstr "Nombre de cuenta"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_books_root
+msgid "Accounting Books"
+msgstr "Libros de contabilidad"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_dispose_wizard_form
+msgid "Accounting Entries"
+msgstr "Asientos contables"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_account_config_lock_dates
+msgid "Accounting Lock Dates"
+msgstr "Fechas de bloqueo contable"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_category_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_form
+msgid "Accounts"
+msgstr "Cuentas"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__accumulated_depreciation
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__cumulative_amount
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__accumulated_dep
+msgid "Accumulated Depreciation"
+msgstr "Depreciación acumulada"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__message_needaction
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__message_needaction
+msgid "Action Needed"
+msgstr "Acción necesaria"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__activity_ids
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__activity_exception_decoration
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de excepción de actividad"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__activity_state
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__activity_state
+msgid "Activity State"
+msgstr "Estado de actividad"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__activity_type_icon
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono de tipo de actividad"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_aged
+msgid "Aged Debt"
+msgstr "Deuda envejecida"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report_wizard__report_type__aged_payable
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_report_aged_payable
+msgid "Aged Payable"
+msgstr "Envejecido por pagar"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_financial_report_aged_payable
+msgid "Aged Payable Report"
+msgstr "Informe de cuentas por pagar vencidas"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report__report_type__aged_payable
+msgid "Aged Payables"
+msgstr "Cuentas por pagar vencidas"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report_wizard__report_type__aged_receivable
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_report_aged_receivable
+msgid "Aged Receivable"
+msgstr "Cuenta por cobrar envejecida"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_financial_report_aged_receivable
+msgid "Aged Receivable Report"
+msgstr "Informe de cuentas por cobrar vencidas"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report__report_type__aged_receivable
+msgid "Aged Receivables"
+msgstr "Cuentas por cobrar vencidas"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_list
+msgid "Allocated"
+msgstr "Asignado"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__allocated_amount
+msgid "Allocated Amount"
+msgstr "Monto asignado"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__vn_prepaid_expense__state__open
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_search
+msgid "Allocating"
+msgstr "Asignar"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__amount
+msgid "Allocation Amount"
+msgstr "Monto de asignación"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__allocation_date
+msgid "Allocation Date"
+msgstr "Fecha de asignación"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__allocation_months
+msgid "Allocation Months"
+msgstr "Meses de asignación"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_form
+msgid "Allocation Schedule"
+msgstr "Calendario de asignación"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__start_date
+msgid "Allocation Start Date"
+msgstr "Fecha de inicio de la asignación"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/prepaid_expense.py:0
+msgid "Allocation entry has already been created."
+msgstr "La entrada de asignación ya se ha creado."
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/prepaid_expense.py:0
+msgid "Allocation months must be greater than 0."
+msgstr "Los meses de asignación deben ser mayores que 0."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__amount
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_reconciliation_result__match_type__amount
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_cash_flow
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_pl_bs
+msgid "Amount"
+msgstr "Cantidad"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_form
+msgid "Amount & Allocation"
+msgstr "Monto y asignación"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__col_amount
+msgid "Amount Column"
+msgstr "Columna de importe"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_statement_import_form
+msgid "Amount Column: positive = credit, negative = debit"
+msgstr "Columna Importe: positivo = crédito, negativo = débito"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset__method_period__12
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset_category__method_period__12
+msgid "Annually"
+msgstr "Anualmente"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_res_config_settings__fiscalyear_lock_date
+msgid ""
+"Any entry up to and including that date will be postponed to a later time, "
+"in accordance with its journal's sequence."
+msgstr ""
+"Cualquier entrada hasta esa fecha inclusive se pospondrá para un momento "
+"posterior, de acuerdo con la secuencia de su diario."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_res_config_settings__tax_lock_date
+msgid ""
+"Any entry with taxes up to and including that date will be postponed to a "
+"later time, in accordance with its journal's sequence. The tax lock date is "
+"automatically set when the tax closing entry is posted."
+msgstr ""
+"Cualquier asiento con impuestos hasta esa fecha inclusive se pospondrá para "
+"un momento posterior, de acuerdo con la secuencia de su diario. La fecha de "
+"bloqueo de impuestos se establece automáticamente cuando se publica el "
+"asiento de cierre de impuestos."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__asset_id
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid "Asset"
+msgstr "Activo"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__asset_account_id
+msgid "Asset Account"
+msgstr "Cuenta de activos"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__asset_account_id
+msgid "Asset Account (211x)"
+msgstr "Cuenta de Activos (211x)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_vn_asset_category
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_asset_category
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_category_list
+msgid "Asset Categories"
+msgstr "Categorías de activos"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_category_form
+msgid "Asset Category"
+msgstr "Categoría de activo"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__code
+msgid "Asset Code"
+msgstr "Código de activo"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid "Asset Dates"
+msgstr "Fechas de activos"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_dispose_wizard_form
+msgid "Asset Disposal"
+msgstr "Enajenación de activos"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_dispose_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid "Asset Information"
+msgstr "Información de activos"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_asset_list
+msgid "Asset List"
+msgstr "Lista de activos"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__asset_name
+msgid "Asset Name"
+msgstr "Nombre del activo"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__asset_type
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__asset_type
+msgid "Asset Type"
+msgstr "Tipo de activo"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid "Asset Values"
+msgstr "Valores de activos"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.constraint,message:l10n_ec_accounting_kit.constraint_asset_code_uniq
+msgid "Asset code must be unique!"
+msgstr "¡El código de activo debe ser único!"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_vn_asset
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_asset_root
+msgid "Assets"
+msgstr "Activos"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__message_attachment_count
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__message_attachment_count
+msgid "Attachment Count"
+msgstr "Recuento de archivos adjuntos"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__balance
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__balance
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__balance
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_cash_bank_book_line_list
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_general_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_partner_ledger
+msgid "Balance"
+msgstr "Balance"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_financial_report_bs
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report__report_type__balance_sheet
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report_wizard__report_type__balance_sheet
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_report_balance_sheet
+msgid "Balance Sheet"
+msgstr "Balance"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_bank_book_wizard
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__cash_bank_book_wizard__book_type__bank
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_bank_book
+msgid "Bank Book"
+msgstr "Libro de banco"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__cash_bank_book__book_type__bank
+msgid "Bank Deposit Register"
+msgstr "Registro de depósitos bancarios"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__journal_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__journal_id
+msgid "Bank Journal"
+msgstr "Diario bancario"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__st_line_id
+msgid "Bank Line"
+msgstr "Línea bancaria"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/bank_reconciliation.py:0
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_bank_reconciliation_wizard
+#: model:ir.model,name:l10n_ec_accounting_kit.model_bank_reconciliation
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_bank_reconciliation
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_reconciliation_wizard_form
+msgid "Bank Reconciliation"
+msgstr "Conciliación Bancaria"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_bank_reconciliation_result
+msgid "Bank Reconciliation Result"
+msgstr "Resultado de la conciliación bancaria"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_reconciliation_result_list
+msgid "Bank Reconciliation Results"
+msgstr "Resultados de la conciliación bancaria"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_bank_statement_import_reports_root
+msgid "Bank Statements"
+msgstr "Extractos bancarios"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__is_bold
+msgid "Bold"
+msgstr "Atrevido"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__book_id
+msgid "Book"
+msgstr "Libro"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book__book_type
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_wizard__book_type
+msgid "Book Type"
+msgstr "Tipo de libro"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__book_value
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__book_value
+msgid "Book Value"
+msgstr "Valor en libros"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "Báo cáo tài chính"
+msgstr "Báo cáo tài chính"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid "Bút toán"
+msgstr "pero toan"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_partner_summary_ledger_wizard
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_list
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_wizard_form
+msgid "Bảng tổng hợp công nợ (S32-DN)"
+msgstr "Bảng tổng hợp công nợ (S32-DN)"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "CK Có"
+msgstr "CK Co"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "CK Nợ"
+msgstr "CK Nợ"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_statement_import_form
+msgid "CSV Configuration"
+msgstr "Configuración CSV"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_statement_import_form
+msgid "CSV File"
+msgstr "Archivo CSV"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid "Calculate Depreciation Schedule"
+msgstr "Calcular el programa de depreciación"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/asset.py:0
+msgid "Can only confirm from 'Draft' status."
+msgstr "Solo se puede confirmar desde el estado \"Borrador\"."
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_statement_import_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/wizard/bank_statement_import.py:0
+msgid "Cannot read file. Please check encoding (UTF-8)."
+msgstr "No se puede leer el archivo. Verifique la codificación (UTF-8)."
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/asset.py:0
+msgid "Cannot recalculate when depreciation entries have already been posted."
+msgstr ""
+"No se puede volver a calcular cuando ya se han registrado los asientos de "
+"depreciación."
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/asset.py:0
+msgid "Cannot return to draft when depreciation entries have been posted."
+msgstr ""
+"No se puede volver al borrador cuando se han registrado los asientos de "
+"depreciación."
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/prepaid_expense.py:0
+msgid "Cannot revert to Draft when allocation entries have been posted."
+msgstr ""
+"No se puede volver al Borrador cuando se han publicado las entradas de "
+"asignación."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_cash_book_wizard
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__cash_bank_book_wizard__book_type__cash
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_cash_book
+msgid "Cash Book"
+msgstr "Libro de caja"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_cash_bank_book_line_list
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_cash_bank_book_wizard_form
+msgid "Cash Book / Bank Book"
+msgstr "Libro de Caja/Libro Bancario"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report__report_type__cash_flow
+msgid "Cash Flow Report (B03-DN)"
+msgstr "Informe de Flujo de Caja (B03-DN)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report_wizard__report_type__cash_flow
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_report_cash_flow
+msgid "Cash Flow Statement"
+msgstr "Estado de flujo de efectivo"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_financial_report_cash_flow
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_cash_flow
+msgid "Cash Flow Statement (B03-DN)"
+msgstr "Estado de flujo de efectivo (B03-DN)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__cash_bank_book__book_type__cash
+msgid "Cash Fund Register"
+msgstr "Registro de fondos en efectivo"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_cash_bank_book
+msgid "Cash Fund Register / Bank Book"
+msgstr "Caja registradora/libro bancario"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_cash_bank_book_line
+msgid "Cash/Bank Book Line"
+msgstr "Línea de libro de caja/banco"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_cash_bank_book_wizard
+msgid "Cash/Bank Book Wizard"
+msgstr "Asistente de libro de caja/banco"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__category_id
+msgid "Category"
+msgstr "Categoría"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__name
+msgid "Category Name"
+msgstr "Nombre de categoría"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "Chưa đến hạn"
+msgstr "Chưa đến hạn"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_reconciliation_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_cash_bank_book_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_general_journal_wizard_form
+msgid "Close"
+msgstr "Cerca"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__end_credit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__close_credit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_trial_balance
+msgid "Closing Credit"
+msgstr "Crédito de cierre"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__end_debit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__close_debit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_trial_balance
+msgid "Closing Debit"
+msgstr "Débito de cierre"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__code
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_cash_flow
+msgid "Code"
+msgstr "Código"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_statement_import__delimiter__,
+msgid "Comma (,)"
+msgstr "Coma (,)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__company_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__company_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__company_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__company_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book__company_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report__company_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal__company_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__vn_prepaid_expense__state__done
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_search
+msgid "Completed"
+msgstr "Terminado"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_form
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid "Confirm Usage"
+msgstr "Confirmar uso"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__account_code
+msgid "Contra Account"
+msgstr "Contra cuenta"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid "Create Move"
+msgstr "Crear movimiento"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.actions.act_window,help:l10n_ec_accounting_kit.action_vn_asset
+msgid "Create the first fixed asset"
+msgstr "Crear el primer activo fijo"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_production_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_production_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__create_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__credit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__credit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__credit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__credit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_general_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_partner_ledger
+msgid "Credit"
+msgstr "Crédito"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__cumulative_amount
+msgid "Cumulative Allocation"
+msgstr "Asignación acumulativa"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__currency_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__currency_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__currency_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_production_wizard__currency_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__currency_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__currency_id
+msgid "Currency"
+msgstr "Divisa"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "Có"
+msgstr "Co"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_statement_import__date_format__%d-%m-%y
+msgid "DD-MM-YYYY"
+msgstr "DD-MM-AAAA"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_statement_import__date_format__%d/%m/%y
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/AAAA"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_search
+msgid "Da KH het"
+msgstr "Da KH het"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_search
+msgid "Da thanh ly"
+msgstr "Da gracias ly"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_search
+msgid "Dang su dung"
+msgstr "Dang su estiércol"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_statement_import_form
+msgid "Data Columns (zero-indexed)"
+msgstr "Columnas de datos (indexadas a cero)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__date
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_cash_bank_book_line_list
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_general_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_partner_ledger
+msgid "Date"
+msgstr "Fecha"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__col_date
+msgid "Date Column (0-indexed)"
+msgstr "Columna de fecha (indexada en 0)"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_statement_import_form
+msgid "Date Column: transaction date"
+msgstr "Columna de fecha: fecha de la transacción"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__date_format
+msgid "Date Format"
+msgstr "Formato de fecha"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__debit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__debit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__debit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__debit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_general_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_partner_ledger
+msgid "Debit"
+msgstr "Débito"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger_wizard__account_type
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger_wizard__account_type
+msgid "Debt Type"
+msgstr "Tipo de deuda"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset__method__declining
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset_category__method__declining
+msgid "Declining Balance"
+msgstr "Saldo decreciente"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__delimiter
+msgid "Delimiter"
+msgstr "Delimitador"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__department
+msgid "Department"
+msgstr "Departamento"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid "Depreciation"
+msgstr "Depreciación"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__depreciation_account_id
+msgid "Depreciation Account"
+msgstr "Cuenta de depreciación"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__depreciation_account_id
+msgid "Depreciation Account (214x)"
+msgstr "Cuenta de depreciación (214x)"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/wizard/asset_dispose_wizard.py:0
+msgid "Depreciation Amount must be greater than 0."
+msgstr "El importe de la depreciación debe ser mayor que 0."
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_production_wizard_form
+msgid "Depreciation Based on Production Volume"
+msgstr "Depreciación basada en el volumen de producción"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__depreciation_count
+msgid "Depreciation Count"
+msgstr "Recuento de depreciación"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__depreciation_date
+msgid "Depreciation Date"
+msgstr "Fecha de depreciación"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/asset.py:0
+msgid "Depreciation Entries"
+msgstr "Asientos de depreciación"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__expense_account_id
+msgid "Depreciation Expense Account"
+msgstr "Cuenta de gastos de depreciación"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__expense_account_id
+msgid "Depreciation Expense Account (6xx)"
+msgstr "Cuenta de gastos de depreciación (6xx)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__method
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__method
+msgid "Depreciation Method"
+msgstr "Método de depreciación"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__method_period
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__method_period
+msgid "Depreciation Period"
+msgstr "Período de depreciación"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__depreciation_line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid "Depreciation Schedule"
+msgstr "Calendario de depreciación"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_category_form
+msgid "Depreciation Setup"
+msgstr "Configuración de depreciación"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__start_date
+msgid "Depreciation Start Date"
+msgstr "Fecha de inicio de la depreciación"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__move_ref
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__name
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_cash_bank_book_line_list
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_general_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_partner_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_pl_bs
+msgid "Description"
+msgstr "Descripción"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_statement_import_form
+msgid "Description Column: transaction description"
+msgstr "Columna de descripción: descripción de la transacción"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__production_capacity
+msgid "Design Capacity"
+msgstr "Capacidad de diseño"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book__line_ids
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report__line_ids
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal__line_ids
+msgid "Details"
+msgstr "Detalles"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_production_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__display_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__dispose_date
+msgid "Disposal Date"
+msgstr "Fecha de eliminación"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/asset.py:0
+msgid "Dispose Asset"
+msgstr "Disponer de activos"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset__state__disposed
+msgid "Disposed"
+msgstr "Dispuesto"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_list
+msgid "Diễn giải"
+msgstr "Diễn giải"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_general_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_partner_ledger
+msgid "Doc No."
+msgstr "Doc No."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__move_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__move_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__move_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__move_name
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_cash_bank_book_line_list
+msgid "Document Number"
+msgstr "Número de documento"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset__state__draft
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__vn_prepaid_expense__state__draft
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_search
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_search
+msgid "Du thao"
+msgstr "Du Thao"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_list
+msgid "Dư Có CK"
+msgstr "Dư Có CK"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_list
+msgid "Dư Có ĐK"
+msgstr "Dư Có ĐK"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_list
+msgid "Dư Nợ CK"
+msgstr "Dư Nợ CK"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_list
+msgid "Dư Nợ ĐK"
+msgstr "Dư Nợ ĐK"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__move_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__move_id
+msgid "Entry"
+msgstr "Entrada"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__date
+msgid "Entry Date"
+msgstr "Fecha de entrada"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/wizard/bank_statement_import.py:0
+msgid "Error reading file: %s"
+msgstr "Error al leer el archivo: %s"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/wizard/bank_statement_import.py:0
+msgid "Errors found while reading the CSV file:\n"
+msgstr "Errores encontrados al leer el archivo CSV:"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/bank_reconciliation.py:0
+msgid "Errors:"
+msgstr "Errores:"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger_wizard__excel_file
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger_wizard__excel_file
+msgid "Excel File"
+msgstr "Archivo Excel"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger_wizard__excel_filename
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger_wizard__excel_filename
+msgid "Excel Filename"
+msgstr "Nombre de archivo de Excel"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__expense_account_id
+msgid "Expense Account (6xx)"
+msgstr "Cuenta de gastos (6xx)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__name
+msgid "Expense Name"
+msgstr "Nombre del gasto"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_vn_prepaid_expense__expense_account_id
+msgid "Expense account for allocation"
+msgstr "Cuenta de gastos para asignación"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_cash_bank_book_line_list
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_aged
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_cash_flow
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_general_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_partner_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_pl_bs
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_trial_balance
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_general_journal_line_list
+msgid "Export Excel"
+msgstr "Exportar Excel"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_aged
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_cash_flow
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_general_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_partner_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_pl_bs
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_trial_balance
+msgid "Export PDF"
+msgstr "Exportar PDF"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__data_file
+msgid "File CSV"
+msgstr "Archivo CSV"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/wizard/bank_statement_import.py:0
+msgid "File CSV does not contain any data."
+msgstr "El archivo CSV no contiene ningún dato."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__filename
+msgid "File Name"
+msgstr "Nombre del archivo"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_financial_report_wizard__partner_id
+msgid "Filter by partner (only used for Partner Ledger)"
+msgstr "Filtrar por socio (solo se usa para el libro mayor de socios)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset_category__asset_type__finance_lease
+msgid "Finance Lease"
+msgstr "Arrendamiento financiero"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_financial_report
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_pl_bs
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_wizard_form
+msgid "Financial Report"
+msgstr "Informe financiero"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_financial_report_line
+msgid "Financial Report Line"
+msgstr "Línea de informe financiero"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_financial_report_wizard
+msgid "Financial Report Wizard"
+msgstr "Asistente de informes financieros"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_financial_reports_root
+msgid "Financial Reports"
+msgstr "Informes financieros"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_reconciliation_wizard_form
+msgid "Find Matches"
+msgstr "Buscar coincidencias"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_bank_reconciliation__match_ref
+msgid "Find invoices/bills where document number matches transaction content"
+msgstr ""
+"Encuentre facturas/facturas donde el número de documento coincida con el "
+"contenido de la transacción"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_bank_reconciliation__match_amount
+msgid "Find invoices/bills with matching amount"
+msgstr "Encuentre facturas/facturas con monto coincidente"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid "Fixed Asset"
+msgstr "Activo Fijo"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_asset_category
+msgid "Fixed Asset Categories"
+msgstr "Categorías de activos fijos"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_asset_depreciation_line
+msgid "Fixed Asset Depreciation Line"
+msgstr "Línea de depreciación de activos fijos"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_asset
+msgid "Fixed Assets"
+msgstr "Activos fijos"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__message_follower_ids
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__message_partner_ids
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (Socios)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_asset__activity_type_icon
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_vn_prepaid_expense__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de fuente impresionante, p. tareas fa"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__date_from
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book__date_from
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_wizard__date_from
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report__date_from
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_wizard__date_from
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal__date_from
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger_wizard__date_from
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger_wizard__date_from
+msgid "From Date"
+msgstr "Desde la fecha"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset__state__close
+msgid "Fully Depreciated"
+msgstr "Totalmente depreciado"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_category_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_form
+msgid "General Information"
+msgstr "Información general"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_general_journal_wizard
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__journal_report_id
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_general_journal
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_general_journal_wizard_form
+msgid "General Journal"
+msgstr "Diario general"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_general_journal
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_general_journal_line_list
+msgid "General Journal (S03a-DN)"
+msgstr "Diario general (S03a-DN)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_general_journal_line
+msgid "General Journal Line"
+msgstr "Línea de diario general"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_financial_report_gl
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report__report_type__general_ledger
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report_wizard__report_type__general_ledger
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_report_general_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_general_ledger
+msgid "General Ledger"
+msgstr "Libro mayor"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid "Ghi KH sản lượng"
+msgstr "Ghi KH sản lượng"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_asset_dispose_wizard__loss_account_id
+msgid "Ghi nhận giá trị còn lại - thường dùng  TK 811"
+msgstr "Ghi nhận giá trị còn lại - thường dùng TK 811"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_production_wizard_form
+msgid "Ghi nhận khấu hao"
+msgstr "Ghi nhận khấu hao"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_asset_dispose_wizard__gain_account_id
+msgid "Ghi nhận thu nhập thanh lý - thường dùng TK 711"
+msgstr "Ghi nhận thu nhập thanh lý - thường dùng TK 711"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__has_message
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_search
+msgid "Huu hinh"
+msgstr "Huu hinh"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__dispose_reason
+msgid "Hình thức"
+msgstr "Hình thức"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_dispose_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_production_wizard_form
+msgid "Hủy"
+msgstr "Hủy"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_production_wizard__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_wizard__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_wizard__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_wizard__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger_wizard__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger_wizard__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_res_config_settings__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__id
+msgid "ID"
+msgstr "IDENTIFICACIÓN"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__activity_exception_icon
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_asset__activity_exception_icon
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_vn_prepaid_expense__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono para indicar una actividad de excepción."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_asset__message_needaction
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_vn_prepaid_expense__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, los mensajes nuevos requieren su atención."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_asset__message_has_error
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_asset__message_has_sms_error
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_vn_prepaid_expense__message_has_error
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_vn_prepaid_expense__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_statement_import_form
+msgid "Import"
+msgstr "Importar"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_bank_statement_import
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_bank_statement_import
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_statement_import_form
+msgid "Import Bank Statement"
+msgstr "Importar extracto bancario"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_bank_statement_import
+msgid "Import bank statement from CSV"
+msgstr "Importar extracto bancario desde CSV"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset__state__open
+msgid "In Use"
+msgstr "En uso"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_cash_flow
+msgid "Indicator"
+msgstr "Indicador"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_statement_import_form
+msgid "Instructions"
+msgstr "Instrucciones"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset_category__asset_type__intangible
+msgid "Intangible"
+msgstr "Intangible"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__matched_amount
+msgid "Invoice Amount"
+msgstr "Importe de la factura"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__matched_move_name
+msgid "Invoice Number"
+msgstr "Número de factura"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__is_bold
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__is_bold
+msgid "Is Bold"
+msgstr "es audaz"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__message_is_follower
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__message_is_follower
+msgid "Is Follower"
+msgstr "es seguidor"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__is_total
+msgid "Is Total"
+msgstr "es total"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__journal_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__journal_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book__journal_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_wizard__journal_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal__journal_ids
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__journal_id
+msgid "Journal"
+msgstr "Diario"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__move_id
+msgid "Journal Entry"
+msgstr "Entrada de diario"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal__name
+msgid "Journal Name"
+msgstr "Nombre de la revista"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_res_config_settings__fiscalyear_lock_date
+msgid "Khóa sổ cho tất cả"
+msgstr "Khóa sổ cho tất cả"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_res_config_settings__tax_lock_date
+msgid "Khóa sổ thuế"
+msgstr "Khóa sổ thuế"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__col_label
+msgid "Label Column"
+msgstr "Columna de etiqueta"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_production_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__write_uid
+msgid "Last Updated by"
+msgstr "Actualizado por última vez por"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_production_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__write_date
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_partner_detail_ledger_wizard__partner_ids
+msgid "Leave blank = all partners with balance"
+msgstr "Dejar en blanco = todos los socios con saldo"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_general_journal__journal_ids
+msgid "Leave blank to get all journals"
+msgstr "Déjelo en blanco para obtener todas las revistas."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_cash_bank_book_wizard__journal_id
+msgid "Leave empty to view all journals of the same type"
+msgstr "Déjelo vacío para ver todas las revistas del mismo tipo."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__level
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__level
+msgid "Level"
+msgstr "Nivel"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger_wizard__line_ids
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger_wizard__line_ids
+msgid "Line"
+msgstr "Línea"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__line_count
+msgid "Line Count"
+msgstr "Conteo de líneas"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset__method__linear
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset_category__method__linear
+msgid "Linear"
+msgstr "Lineal"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_dispose_wizard_form
+msgid "Liquidation Information"
+msgstr "Información de liquidación"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_account_config_lock_dates
+msgid "Lock All"
+msgstr "Bloquear todo"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_account_config_lock_dates
+msgid "Lock Date"
+msgstr "Fecha de bloqueo"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_statement_import__date_format__%m/%d/%y
+msgid "MM/DD/YYYY"
+msgstr "DD/MM/AAAA"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.actions.act_window,help:l10n_ec_accounting_kit.action_vn_asset
+msgid "Manage Assets and calculate depreciation according to regulations."
+msgstr "Gestionar Activos y calcular la depreciación según normativa."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__match_type
+msgid "Match Method"
+msgstr "Método de coincidencia"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__match_amount
+msgid "Match by Amount"
+msgstr "Coincidencia por cantidad"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__match_partner
+msgid "Match by Partner"
+msgstr "Partido por socio"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__match_ref
+msgid "Match by Reference"
+msgstr "Coincidencia por referencia"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_reconciliation_result__state__matched
+msgid "Matched"
+msgstr "emparejado"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_reconciliation_result_list
+msgid "Matched Amount"
+msgstr "Monto igualado"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__matched_move_id
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_reconciliation_result_list
+msgid "Matched Invoice"
+msgstr "Factura coincidente"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__matched_count
+msgid "Matched Lines"
+msgstr "Líneas coincidentes"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_bank_reconciliation__tolerance
+msgid "Maximum difference (VND) between bank line and invoice"
+msgstr "Diferencia máxima (VND) entre línea bancaria y factura"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__message_has_error
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega de mensaje"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__message_ids
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset__method_period__1
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset_category__method_period__1
+msgid "Monthly"
+msgstr "Mensual"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__monthly_amount
+msgid "Monthly Allocation Amount"
+msgstr "Monto de asignación mensual"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__my_activity_date_deadline
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "Mã TK"
+msgstr "Mamá TK"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_search
+msgid "Name/Code"
+msgstr "Nombre/Código"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__activity_calendar_event_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Próximo evento del calendario de actividades"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__activity_date_deadline
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite para la próxima actividad"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__activity_summary
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la próxima actividad"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__activity_type_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__activity_type_id
+msgid "Next Activity Type"
+msgstr "Siguiente tipo de actividad"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "Ngày"
+msgstr "Ngay"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_production_wizard__depreciation_date
+msgid "Ngày ghi nhận"
+msgstr "Ngày ghi nhận"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__dispose_date
+msgid "Ngày thanh lý"
+msgstr "Ngày thanh lý"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset_dispose_wizard__dispose_reason__sold
+msgid "Nhượng bán"
+msgstr "Nhượng ban"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/partner_detail_ledger.py:0
+msgid "No debt data found for the selected period."
+msgstr "No se encontraron datos de deuda para el período seleccionado."
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/partner_detail_ledger.py:0
+msgid "No debt data found."
+msgstr "No se encontraron datos de deuda."
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/bank_reconciliation.py:0
+msgid "No unreconciled bank statement lines found."
+msgstr "No se encontraron líneas de extracto bancario no conciliadas."
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/wizard/bank_statement_import.py:0
+msgid "No valid data found."
+msgstr "No se encontraron datos válidos."
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_aged
+msgid "Not Due"
+msgstr "No vencido"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__note
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__note
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_form
+msgid "Notes"
+msgstr "Notas"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__sequence
+msgid "Number"
+msgstr "Número"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__message_needaction_counter
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__message_has_error_counter
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_asset__message_needaction_counter
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_vn_prepaid_expense__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren acción"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_asset__message_has_error_counter
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_vn_prepaid_expense__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_vn_prepaid_expense__allocation_months
+msgid "Number of months for allocation"
+msgstr "Número de meses para la asignación"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "Nội dung"
+msgstr "Nuevo estiércol"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "Nợ"
+msgstr "No"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/prepaid_expense.py:0
+msgid "Only Draft prepaid expenses can be confirmed."
+msgstr "Sólo se pueden confirmar gastos prepagos de Borrador."
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/wizard/asset_dispose_wizard.py:0
+msgid "Only assets that are currently in use may be depreciated."
+msgstr "Sólo se pueden depreciar los activos que estén actualmente en uso."
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/wizard/asset_dispose_wizard.py:0
+msgid ""
+"Only assets that are currently in use or have been fully depreciated may be "
+"disposed of."
+msgstr ""
+"Sólo se podrán enajenar los bienes que se encuentren actualmente en uso o "
+"que hayan sido totalmente depreciados."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__is_opening
+msgid "Opening Balance"
+msgstr "Saldo inicial"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__open_credit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_trial_balance
+msgid "Opening Credit"
+msgstr "Crédito de apertura"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__open_debit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_trial_balance
+msgid "Opening Debit"
+msgstr "Débito de apertura"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__invoice_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__invoice_id
+msgid "Original Invoice"
+msgstr "Factura Original"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__original_value
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__original_value
+msgid "Original Value"
+msgstr "Valor original"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_list
+msgid "PS Có"
+msgstr "PS Có"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_list
+msgid "PS Nợ"
+msgstr "PD No"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__partner_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__partner_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report__partner_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__partner_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_wizard__partner_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__partner_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__partner_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger_wizard__partner_ids
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__partner_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger_wizard__partner_ids
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_cash_bank_book_line_list
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_aged
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_general_ledger
+msgid "Partner"
+msgstr "Pareja"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_reconciliation_result__match_type__partner_amount
+msgid "Partner + Amount"
+msgstr "Socio + Monto"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/partner_detail_ledger.py:0
+#: model:ir.model,name:l10n_ec_accounting_kit.model_partner_detail_ledger
+msgid "Partner Detail Ledger (S31-DN)"
+msgstr "Libro mayor de detalles del socio (S31-DN)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_partner_detail_ledger_wizard
+msgid "Partner Detail Ledger Parameters"
+msgstr "Parámetros del libro mayor de detalles del socio"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report__report_type__partner_ledger
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report_wizard__report_type__partner_ledger
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_report_partner_ledger
+msgid "Partner Ledger"
+msgstr "Libro mayor de socios"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_financial_report_partner_ledger
+msgid "Partner Ledger Report"
+msgstr "Informe del libro mayor de socios"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__partner_name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__partner_name
+msgid "Partner Name"
+msgstr "Nombre del socio"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_partner_ledger
+msgid "Partner Reconciliation Ledger"
+msgstr "Libro mayor de conciliación de socios"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_partner_reports_root
+msgid "Partner Reports"
+msgstr "Informes de socios"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/partner_detail_ledger.py:0
+#: model:ir.model,name:l10n_ec_accounting_kit.model_partner_summary_ledger
+msgid "Partner Summary Ledger (S32-DN)"
+msgstr "Libro mayor de resumen de socios (S32-DN)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_partner_summary_ledger_wizard
+msgid "Partner Summary Ledger Parameters"
+msgstr "Parámetros del libro mayor de resumen de socios"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__partner_detail_ledger_wizard__account_type__payable
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__partner_summary_ledger_wizard__account_type__payable
+msgid "Payable (Account 331)"
+msgstr "Por pagar (Cuenta 331)"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_cash_bank_book_line_list
+msgid "Payment"
+msgstr "Pago"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_reconciliation_result_list
+msgid "Payment Reference"
+msgstr "Referencia de pago"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__period_credit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__period_credit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_trial_balance
+msgid "Period Credit"
+msgstr "Crédito de período"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__period_debit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__period_debit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_trial_balance
+msgid "Period Debit"
+msgstr "Débito del período"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__amount
+msgid "Period Depreciation"
+msgstr "Período Depreciación"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/wizard/asset_dispose_wizard.py:0
+msgid ""
+"Please select Cash/Receivable Account and Other Income Account when there is"
+" proceeds from disposal."
+msgstr ""
+"Seleccione Cuenta de efectivo/cuenta por cobrar y Cuenta de otros ingresos "
+"cuando haya ingresos por enajenación."
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/wizard/bank_statement_import.py:0
+msgid "Please select a CSV file."
+msgstr "Seleccione un archivo CSV."
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid "Post Depreciation up to Today"
+msgstr "Contabilizar la depreciación hasta hoy"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__posted_count
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__posted_count
+msgid "Posted Count"
+msgstr "Conteo publicado"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_prepaid_expense
+#: model:ir.model,name:l10n_ec_accounting_kit.model_vn_prepaid_expense
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__prepaid_id
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_prepaid_expense
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_list
+msgid "Prepaid Expense"
+msgstr "Gasto prepago"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__prepaid_account_id
+msgid "Prepaid Expense Account (242)"
+msgstr "Cuenta de gastos prepago (242)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_vn_prepaid_expense_line
+msgid "Prepaid Expense Allocation Line"
+msgstr "Línea de asignación de gastos prepagos"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.constraint,message:l10n_ec_accounting_kit.constraint_vn_prepaid_expense_code_uniq
+msgid "Prepaid Expense code must be unique!"
+msgstr "¡El código de gastos prepagos debe ser único!"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_bank_reconciliation__match_partner
+msgid "Prioritize invoices for partner assigned on bank line"
+msgstr "Priorizar facturas para socios asignados en línea bancaria"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__prorata
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__prorata
+msgid "Pro-rata by Start Date"
+msgstr "Prorrateo por fecha de inicio"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset__method__production
+msgid "Production Units"
+msgstr "Unidades de producción"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/asset.py:0
+msgid ""
+"Production method does not pre-calculate depreciation schedule.\n"
+"Use 'Record Production Depreciation' button to record each period."
+msgstr ""
+"El método de producción no calcula previamente el programa de depreciación.\n"
+"Utilice el botón 'Registrar depreciación de producción' para registrar cada período."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report_wizard__report_type__profit_loss
+msgid "Profit & Loss"
+msgstr "Ganancias y pérdidas"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_financial_report_pl
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report__report_type__profit_loss
+msgid "Profit and Loss Report"
+msgstr "Informe de pérdidas y ganancias"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_report_profit_loss
+msgid "Profit/Loss Report"
+msgstr "Informe de pérdidas y ganancias"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__purchase_date
+msgid "Purchase/Increase Date"
+msgstr "Fecha de compra/aumento"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid ""
+"Recalculating the depreciation schedule will delete any unposted lines. "
+"Continue?"
+msgstr ""
+"Al volver a calcular el programa de depreciación se eliminarán las líneas no"
+" contabilizadas. ¿Continuar?"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_cash_bank_book_line_list
+msgid "Receipt"
+msgstr "Recibo"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__partner_detail_ledger_wizard__account_type__receivable
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__partner_summary_ledger_wizard__account_type__receivable
+msgid "Receivable (Account 131)"
+msgstr "Cuenta por Cobrar (Cuenta 131)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__date
+msgid "Recognition Date"
+msgstr "Fecha de reconocimiento"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_reconciliation_wizard_form
+msgid "Reconcile All"
+msgstr "Conciliar todo"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_reconciliation_result__state__reconciled
+msgid "Reconciled"
+msgstr "reconciliado"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/bank_reconciliation.py:0
+msgid "Reconciliation Results (%d/%d matched)"
+msgstr "Resultados de conciliación (%d/%d coincidentes)"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_form
+msgid "Record"
+msgstr "Registro"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_form
+msgid "Record Due Allocations"
+msgstr "Registre las asignaciones vencidas"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/asset.py:0
+msgid "Record Production Depreciation"
+msgstr "Depreciación récord de producción"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_reconciliation_result__match_type__ref
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__col_ref
+msgid "Reference Column (leave empty to skip)"
+msgstr "Columna de referencia (déjela vacía para omitirla)"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_list
+msgid "Remaining"
+msgstr "Restante"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__remaining_amount
+msgid "Remaining Amount"
+msgstr "Cantidad restante"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__remaining_value
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__remaining_value
+msgid "Remaining Value"
+msgstr "Valor restante"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__report_id
+msgid "Report"
+msgstr "Informe"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book__name
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report__name
+msgid "Report Name"
+msgstr "Nombre del informe"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report__report_type
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_wizard__report_type
+msgid "Report Type"
+msgstr "Tipo de informe"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__activity_user_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__result_ids
+msgid "Result"
+msgstr "Resultado"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_form
+msgid "Revert to Draft"
+msgstr "Volver al borrador"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/wizard/bank_statement_import.py:0
+msgid "Row %d: amount '%s' is not a valid number"
+msgstr "Fila %d: la cantidad '%s' no es un número válido"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/wizard/bank_statement_import.py:0
+msgid "Row %d: date '%s' is not in the correct format %s"
+msgstr "Fila %d: la fecha '%s' no tiene el formato correcto %s"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/wizard/bank_statement_import.py:0
+msgid "Row %d: not enough columns (need %d, have %d)"
+msgstr "Fila %d: no hay suficientes columnas (necesita %d, tiene %d)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__message_has_sms_error
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega de SMS"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid "STT"
+msgstr "STT"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__salvage_value
+msgid "Salvage Value"
+msgstr "Valor de rescate"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/wizard/bank_statement_import.py:0
+msgid "Sao kê đã import (%d dòng)"
+msgstr "Importación de sao kê đã (%d dòng)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_statement_import__delimiter__;
+msgid "Semicolon (;)"
+msgstr "Punto y coma (;)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__sequence
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_line__sequence
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_line__sequence
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_account_config_lock_dates
+msgid "Set the lock date to prevent editing old journal entries."
+msgstr ""
+"Establezca la fecha de bloqueo para evitar la edición de entradas de diario "
+"antiguas."
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_general_journal_wizard_form
+msgid "Show Journal"
+msgstr "Mostrar diario"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__skip_header
+msgid "Skip Header"
+msgstr "Saltar encabezado"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__state
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__state
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__state
+msgid "Status"
+msgstr "Estado"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_asset__activity_state
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_vn_prepaid_expense__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado basado en actividades.\n"
+"Vencido: la fecha de vencimiento ya pasó\n"
+"Hoy: la fecha de la actividad es hoy.\n"
+"Planificado: Actividades futuras."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__partner_id
+msgid "Supplier"
+msgstr "Proveedor"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_production_wizard__production_qty
+msgid "Sản lượng kỳ này"
+msgstr "Sản lượng kỳ này"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_list
+msgid "Số CT"
+msgstr "CT"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_list
+msgid "Số dư"
+msgstr "Số dư"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_production_wizard__amount
+msgid "Số khấu hao"
+msgstr "Số khấu hao"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "Số tiền"
+msgstr "Số tiền"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__sale_value
+msgid "Số tiền thu được"
+msgstr "Số tiền jue được"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_partner_detail_ledger_wizard
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_list
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_wizard_form
+msgid "Sổ chi tiết công nợ (S31-DN)"
+msgstr "Sổ chi tiết công nợ (S31-DN)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_wizard__journal_ids
+msgid "Sổ nhật ký"
+msgstr "Sổ nhật ký"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__loss_account_id
+msgid "TK chi phí khác (811)"
+msgstr "TK chi phí khác (811)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_asset_dispose_wizard__sale_account_id
+msgid "TK ghi nhận tiền thu thanh lý"
+msgstr "TK ghi nhận tiền thu thanh lý"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__gain_account_id
+msgid "TK thu nhập khác (711)"
+msgstr "TK thu nhập khác (711)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__sale_account_id
+msgid "TK thu tiền (111/131)"
+msgstr "TK jue tiền (111/131)"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_list
+msgid "TK đối ứng"
+msgstr "TK đối ứng"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_statement_import__delimiter__
+msgid "Tab"
+msgstr "Pestaña"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset_category__asset_type__tangible
+msgid "Tangible"
+msgstr "Tangible"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__partner_vat
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__partner_vat
+msgid "Tax ID"
+msgstr "Identificación fiscal"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_account_config_lock_dates
+msgid "Tax Lock Date"
+msgstr "Fecha de bloqueo de impuestos"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_tax_root
+msgid "Tax Reports"
+msgstr "Informes de impuestos"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_search
+msgid "Ten/Ma"
+msgstr "diez/ma"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset_dispose_wizard__dispose_reason__scrapped
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid "Thanh lý"
+msgstr "Thanh lý"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/asset.py:0
+msgid "This line has already been posted."
+msgstr "Esta línea ya ha sido publicada."
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_search
+msgid "Thue tai chinh"
+msgstr "Thue Tai Chinh"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__date_to
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book__date_to
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_wizard__date_to
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report__date_to
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report_wizard__date_to
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal__date_to
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger_wizard__date_to
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger_wizard__date_to
+msgid "To Date"
+msgstr "Hasta la fecha"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__tolerance
+msgid "Tolerance"
+msgstr "Tolerancia"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__is_total
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_reconciliation_result_list
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_aged
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_general_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_partner_ledger
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_pl_bs
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_trial_balance
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_list
+msgid "Total"
+msgstr "Total"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__total_amount
+msgid "Total Amount"
+msgstr "Monto total"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_general_journal_line_list
+msgid "Total Credit"
+msgstr "Crédito Total"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_general_journal_line_list
+msgid "Total Debit"
+msgstr "Débito Total"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/wizard/asset_dispose_wizard.py:0
+msgid "Total Depreciation (%(total)s) exceeds depreciable amount (%(dep)s)."
+msgstr ""
+"La depreciación total (%(total)s) excede el monto depreciable (%(dep)s)."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation__total_count
+msgid "Total Lines"
+msgstr "Líneas totales"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_cash_bank_book_line_list
+msgid "Total Payment"
+msgstr "Pago Total"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_cash_bank_book_line_list
+msgid "Total Receipt"
+msgstr "Recibo Total"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/prepaid_expense.py:0
+msgid "Total amount must be greater than 0."
+msgstr "El importe total debe ser mayor que 0."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__payment_ref
+msgid "Transaction Description"
+msgstr "Descripción de la transacción"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_statement_import_form
+msgid "Transaction ID Column: reference code (optional, set -1 to skip)"
+msgstr ""
+"Columna de ID de transacción: código de referencia (opcional, establezca -1 "
+"para omitir)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_financial_report_tb
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report__report_type__trial_balance
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report_wizard__report_type__trial_balance
+#: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_report_trial_balance
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_trial_balance
+msgid "Trial Balance"
+msgstr "Saldo de prueba"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_asset__activity_exception_decoration
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_vn_prepaid_expense__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de actividad de excepción registrada."
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__asset_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_production_wizard__asset_id
+msgid "Tài sản"
+msgstr "Tai sản"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_list
+msgid "Tài sản cố định"
+msgstr "Tài sản cố định"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "Tên tài khoản"
+msgstr "Tên tài khoản"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_list
+msgid "Tổng"
+msgstr "Tổng"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_list
+msgid "Tổng Có"
+msgstr "Tổng Có"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_list
+msgid "Tổng GTCL"
+msgstr "Tổng GTCL"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_list
+msgid "Tổng KH"
+msgstr "Tổng KH"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_list
+msgid "Tổng Nợ"
+msgstr "Tổng Nợ"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_list
+msgid "Tổng nguyên giá"
+msgstr "Tổng nguyên giá"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "Từ"
+msgstr "Từ"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_wizard__date_from
+msgid "Từ ngày"
+msgstr "Từ ngày"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_reconciliation_result__state__unmatched
+msgid "Unmatched"
+msgstr "Sin par"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__useful_life
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__useful_life
+msgid "Useful Life (months)"
+msgstr "Vida útil (meses)"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__department
+msgid "Using Department"
+msgstr "Departamento de uso"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__partner_id
+msgid "Vendor"
+msgstr "Proveedor"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_cash_bank_book_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_wizard_form
+msgid "View Report"
+msgstr "Ver informe"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_search
+msgid "Vo hinh"
+msgstr "Vo hinh"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__website_message_ids
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_asset__website_message_ids
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_vn_prepaid_expense__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__wizard_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__wizard_id
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_summary_ledger__wizard_id
+msgid "Wizard"
+msgstr "Mago"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_asset_production_wizard
+msgid "Wizard ghi KH theo sản lượng"
+msgstr "Asistente ghi KH theo sản lượng"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_general_journal_wizard
+msgid "Wizard mở Sổ nhật ký chung"
+msgstr "Asistente mở Sổ nhật ký chung"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model,name:l10n_ec_accounting_kit.model_asset_dispose_wizard
+msgid "Wizard thanh lý TSCĐ"
+msgstr "Mago gracias lý TSCĐ"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_wizard_form
+msgid "Xem báo cáo"
+msgstr "Xem báo cáo"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_wizard_form
+msgid "Xuất Excel"
+msgstr "Excel"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.actions.report,name:l10n_ec_accounting_kit.action_report_financial_pdf
+msgid "Xuất PDF"
+msgstr "PDF"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_dispose_wizard_form
+msgid "Xác nhận thanh lý"
+msgstr "Xác nhận thanh lý"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_statement_import__date_format__%y-%m-%d
+msgid "YYYY-MM-DD"
+msgstr "AAAA-MM-DD"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_reconciliation_wizard_form
+msgid "bank statement lines"
+msgstr "líneas de extracto bancario"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/asset.py:0
+msgid "id"
+msgstr "identificación"
+
+#. module: l10n_ec_accounting_kit
+#. odoo-python
+#: code:addons/l10n_ec_accounting_kit/models/partner_detail_ledger.py:0
+msgid "wizard_id"
+msgstr "asistente_id"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "ĐK Có"
+msgstr "ĐK Có"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "ĐK Nợ"
+msgstr "ĐK Nợ"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_wizard_form
+msgid "Đóng"
+msgstr "Đóng"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
+msgid "Đưa về dự thảo"
+msgstr "Đưa về dự thảo"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_wizard__date_to
+msgid "Đến ngày"
+msgstr "Đến ngày"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_wizard_form
+msgid "Để trống = tất cả"
+msgstr "Để trống = tất cả"
+
+#. module: l10n_ec_accounting_kit
+#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_general_journal_wizard__journal_ids
+msgid "Để trống để lấy tất cả"
+msgstr "Để trống để lấy tất cả"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_search
+msgid "Đối tác"
+msgstr "Đối tác"
+
+#. module: l10n_ec_accounting_kit
+#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
+msgid "đến"
+msgstr "đến"

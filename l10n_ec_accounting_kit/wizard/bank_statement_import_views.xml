@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_bank_statement_import_form" model="ir.ui.view">
+        <field name="name">bank.statement.import.form</field>
+        <field name="model">bank.statement.import</field>
+        <field name="arch" type="xml">
+            <form string="Import Bank Statement">
+                <group>
+                    <group string="CSV File">
+                        <field name="journal_id"/>
+                        <field name="data_file" filename="filename"/>
+                        <field name="filename" invisible="1"/>
+                    </group>
+                    <group string="CSV Configuration">
+                        <field name="delimiter"/>
+                        <field name="date_format"/>
+                        <field name="skip_header"/>
+                    </group>
+                    <group string="Data Columns (zero-indexed)">
+                        <field name="col_date"/>
+                        <field name="col_label"/>
+                        <field name="col_amount"/>
+                        <field name="col_ref"/>
+                    </group>
+                </group>
+                <separator string="Instructions"/>
+                <div class="alert alert-info" role="alert">
+                    <p><strong>Required CSV format:</strong></p>
+                    <ul>
+                        <li>Date Column: transaction date</li>
+                        <li>Description Column: transaction description</li>
+                        <li>Amount Column: positive = credit, negative = debit</li>
+                        <li>Transaction ID Column: reference code (optional, set -1 to skip)</li>
+                    </ul>
+                    <p><strong>Note:</strong> Amount supports formats: 1.234.567 or 1234567 or (1234.56) for negative numbers</p>
+                </div>
+                <footer>
+                    <button name="action_import" string="Import" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

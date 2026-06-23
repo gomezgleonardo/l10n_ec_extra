@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Add Financial Report menus under Invoicing > Reporting > Statement Reports
+        Statement Reports menu = ID 210, currently empty in Community
+    -->
+
+    <!-- Wizard actions for each report type -->
+    <record id="action_financial_report_pl" model="ir.actions.act_window">
+        <field name="name">Profit and Loss Report</field>
+        <field name="res_model">financial.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'profit_loss'}</field>
+    </record>
+
+    <record id="action_financial_report_bs" model="ir.actions.act_window">
+        <field name="name">Balance Sheet</field>
+        <field name="res_model">financial.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'balance_sheet'}</field>
+    </record>
+
+    <record id="action_financial_report_tb" model="ir.actions.act_window">
+        <field name="name">Trial Balance</field>
+        <field name="res_model">financial.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'trial_balance'}</field>
+    </record>
+
+    <record id="action_financial_report_gl" model="ir.actions.act_window">
+        <field name="name">General Ledger</field>
+        <field name="res_model">financial.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'general_ledger'}</field>
+    </record>
+
+    <record id="action_financial_report_aged_receivable" model="ir.actions.act_window">
+        <field name="name">Aged Receivable Report</field>
+        <field name="res_model">financial.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'aged_receivable'}</field>
+    </record>
+
+    <record id="action_financial_report_aged_payable" model="ir.actions.act_window">
+        <field name="name">Aged Payable Report</field>
+        <field name="res_model">financial.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'aged_payable'}</field>
+    </record>
+
+    <record id="action_financial_report_partner_ledger" model="ir.actions.act_window">
+        <field name="name">Partner Ledger Report</field>
+        <field name="res_model">financial.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'partner_ledger'}</field>
+    </record>
+
+    <record id="action_financial_report_cash_flow" model="ir.actions.act_window">
+        <field name="name">Cash Flow Statement (B03-DN)</field>
+        <field name="res_model">financial.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_report_type': 'cash_flow'}</field>
+    </record>
+
+    <!-- Bank Statement Import action -->
+    <record id="action_bank_statement_import" model="ir.actions.act_window">
+        <field name="name">Import Bank Statement</field>
+        <field name="res_model">bank.statement.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- =================== MENUS =================== -->
+
+    <menuitem id="menu_financial_reports_root"
+              name="Financial Reports"
+              parent="account.menu_finance_reports"
+              sequence="1"/>
+
+    <menuitem id="menu_report_profit_loss"
+              name="Profit/Loss Report"
+              parent="menu_financial_reports_root"
+              action="action_financial_report_pl"
+              sequence="10"/>
+
+    <menuitem id="menu_report_balance_sheet"
+              name="Balance Sheet"
+              parent="menu_financial_reports_root"
+              action="action_financial_report_bs"
+              sequence="20"/>
+
+    <menuitem id="menu_report_trial_balance"
+              name="Trial Balance"
+              parent="menu_financial_reports_root"
+              action="action_financial_report_tb"
+              sequence="30"/>
+
+    <menuitem id="menu_report_general_ledger"
+              name="General Ledger"
+              parent="menu_financial_reports_root"
+              action="action_financial_report_gl"
+              sequence="40"/>
+
+    <menuitem id="menu_report_cash_flow"
+              name="Cash Flow Statement"
+              parent="menu_financial_reports_root"
+              action="action_financial_report_cash_flow"
+              sequence="45"/>
+
+    <!-- Parent group: Công nợ đối tác -->
+    <menuitem id="menu_partner_reports_root"
+              name="Partner Reports"
+              parent="account.menu_finance_reports"
+              sequence="2"/>
+
+    <menuitem id="menu_report_aged_receivable"
+              name="Aged Receivable"
+              parent="menu_partner_reports_root"
+              action="action_financial_report_aged_receivable"
+              sequence="10"/>
+
+    <menuitem id="menu_report_aged_payable"
+              name="Aged Payable"
+              parent="menu_partner_reports_root"
+              action="action_financial_report_aged_payable"
+              sequence="20"/>
+
+    <menuitem id="menu_report_partner_ledger"
+              name="Partner Ledger"
+              parent="menu_partner_reports_root"
+              action="action_financial_report_partner_ledger"
+              sequence="30"/>
+
+ 
+
+
+    <menuitem id="menu_books_root"
+              name="Accounting Books"
+              parent="account.menu_finance_reports"
+              sequence="3"/>
+
+    <menuitem id="menu_cash_book"
+              name="Cash Book"
+              parent="menu_books_root"
+              action="action_cash_book_wizard"
+              sequence="10"/>
+
+    <menuitem id="menu_bank_book"
+              name="Bank Book"
+              parent="menu_books_root"
+              action="action_bank_book_wizard"
+              sequence="20"/>
+
+    <menuitem id="menu_general_journal"
+              name="General Journal"
+              parent="menu_books_root"
+              action="action_general_journal_wizard"
+              sequence="30"/>
+
+
+    <!-- Bank Statement Import under root Invoicing (181) > new submenu -->
+   <menuitem id="menu_bank_statement_import_reports_root"
+              name="Bank Statements"
+              parent="account.menu_finance_reports"
+              sequence="120"/>
+
+
+    <menuitem id="menu_bank_statement_import"
+              name="Import Bank Statement"
+              parent="menu_bank_statement_import_reports_root"
+              action="action_bank_statement_import"
+              sequence="50"/>
+
+    <menuitem id="menu_bank_reconciliation"
+              name="Bank Reconciliation"
+              parent="menu_bank_statement_import_reports_root"
+              action="action_bank_reconciliation_wizard"
+              sequence="51"/>
+
+    <menuitem id="menu_tax_root"
+              name="Tax Reports"
+              parent="account.menu_finance_reports"
+              sequence="4"/>
+
+    
+
+    
+</odoo>

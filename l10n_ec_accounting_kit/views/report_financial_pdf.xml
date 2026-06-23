@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ========== PDF Template for Financial Reports ========== -->
+    <template id="report_financial_pdf_document">
+        <t t-call="web.external_layout">
+            <div class="page" style="font-family: 'Times New Roman', serif; font-size: 11px;">
+
+                <div class="text-center mb-3">
+                    <h4><strong t-out="doc.name">Financial Report</strong></h4>
+                    <p t-if="doc.date_from and doc.date_to">
+                        <i>From <span t-out="doc.date_from" t-options="{'widget': 'date'}"/>
+                        to <span t-out="doc.date_to" t-options="{'widget': 'date'}"/></i>
+                    </p>
+                </div>
+
+                <!-- P&L and Balance Sheet -->
+                <table t-if="doc.report_type in ('profit_loss', 'balance_sheet')"
+                       class="table table-sm table-bordered">
+                    <thead>
+                        <tr class="bg-primary text-white">
+                            <th style="width: 15%;">Account Code</th>
+                            <th>Description</th>
+                            <th class="text-end" style="width: 20%;">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="doc.line_ids.sorted('sequence')" t-as="line">
+                            <tr t-att-class="'fw-bold' if line.is_bold else ''">
+                                <td><t t-out="line.account_code"/></td>
+                                <td>
+                                    <t t-if="line.level == 0">
+                                        <strong t-out="line.name"/>
+                                    </t>
+                                    <t t-elif="line.level == 1">
+                                        <strong t-out="line.name"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span t-out="line.name"/>
+                                    </t>
+                                </td>
+                                <td class="text-end">
+                                    <span t-out="'{:,.0f}'.format(line.balance)" t-if="line.balance"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- Trial Balance -->
+                <table t-if="doc.report_type == 'trial_balance'"
+                       class="table table-sm table-bordered" style="font-size: 10px;">
+                    <thead>
+                        <tr class="bg-primary text-white">
+                            <th>Account Code</th>
+                            <th>Account Name</th>
+                            <th class="text-end">Opening Debit</th>
+                            <th class="text-end">Opening Credit</th>
+                            <th class="text-end">Period Debit</th>
+                            <th class="text-end">Period Credit</th>
+                            <th class="text-end">Closing Debit</th>
+                            <th class="text-end">Closing Credit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="doc.line_ids.sorted('sequence')" t-as="line">
+                            <tr t-att-class="'fw-bold' if line.is_bold else ''">
+                                <td><t t-out="line.account_code"/></td>
+                                <td><t t-out="line.name"/></td>
+                                <td class="text-end"><span t-if="line.debit" t-out="'{:,.0f}'.format(line.debit)"/></td>
+                                <td class="text-end"><span t-if="line.credit" t-out="'{:,.0f}'.format(line.credit)"/></td>
+                                <td class="text-end"><span t-if="line.period_debit" t-out="'{:,.0f}'.format(line.period_debit)"/></td>
+                                <td class="text-end"><span t-if="line.period_credit" t-out="'{:,.0f}'.format(line.period_credit)"/></td>
+                                <td class="text-end"><span t-if="line.end_debit" t-out="'{:,.0f}'.format(line.end_debit)"/></td>
+                                <td class="text-end"><span t-if="line.end_credit" t-out="'{:,.0f}'.format(line.end_credit)"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- General Ledger / Partner Ledger -->
+                <table t-if="doc.report_type in ('general_ledger', 'partner_ledger')"
+                       class="table table-sm table-bordered" style="font-size: 10px;">
+                    <thead>
+                        <tr class="bg-primary text-white">
+                            <th>Date</th>
+                            <th>Account Code</th>
+                            <th>Reference</th>
+                            <th t-if="doc.report_type == 'general_ledger'">Partner</th>
+                            <th>Description</th>
+                            <th class="text-end">Debit</th>
+                            <th class="text-end">Credit</th>
+                            <th class="text-end">Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="doc.line_ids.sorted('sequence')" t-as="line">
+                            <tr t-att-class="'fw-bold' if line.is_bold else ''">
+                                <td><span t-if="line.date" t-out="line.date" t-options="{'widget': 'date'}"/></td>
+                                <td><t t-out="line.account_code"/></td>
+                                <td><t t-out="line.move_name"/></td>
+                                <td t-if="doc.report_type == 'general_ledger'"><t t-out="line.partner_name"/></td>
+                                <td><t t-out="line.name"/></td>
+                                <td class="text-end"><span t-if="line.debit" t-out="'{:,.0f}'.format(line.debit)"/></td>
+                                <td class="text-end"><span t-if="line.credit" t-out="'{:,.0f}'.format(line.credit)"/></td>
+                                <td class="text-end"><span t-if="line.balance" t-out="'{:,.0f}'.format(line.balance)"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- Aged Receivable / Payable -->
+                <table t-if="doc.report_type in ('aged_receivable', 'aged_payable')"
+                       class="table table-sm table-bordered" style="font-size: 10px;">
+                    <thead>
+                        <tr class="bg-primary text-white">
+                            <th>Partner</th>
+                            <th class="text-end">Not Yet Due</th>
+                            <th class="text-end">0-30 Days</th>
+                            <th class="text-end">31-60 Days</th>
+                            <th class="text-end">61-90 Days</th>
+                            <th class="text-end">91-120 Days</th>
+                            <th class="text-end">&gt;120 Days</th>
+                            <th class="text-end">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="doc.line_ids.sorted('sequence')" t-as="line">
+                            <tr t-att-class="'fw-bold' if line.is_bold else ''">
+                                <td><t t-out="line.name"/></td>
+                                <td class="text-end"><span t-if="line.debit" t-out="'{:,.0f}'.format(line.debit)"/></td>
+                                <td class="text-end"><span t-if="line.credit" t-out="'{:,.0f}'.format(line.credit)"/></td>
+                                <td class="text-end"><span t-if="line.period_debit" t-out="'{:,.0f}'.format(line.period_debit)"/></td>
+                                <td class="text-end"><span t-if="line.period_credit" t-out="'{:,.0f}'.format(line.period_credit)"/></td>
+                                <td class="text-end"><span t-if="line.end_debit" t-out="'{:,.0f}'.format(line.end_debit)"/></td>
+                                <td class="text-end"><span t-if="line.end_credit" t-out="'{:,.0f}'.format(line.end_credit)"/></td>
+                                <td class="text-end"><span t-if="line.balance" t-out="'{:,.0f}'.format(line.balance)"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- Signature block -->
+                <div class="row mt-4 text-center" style="page-break-inside: avoid;">
+                    <div class="col-4">
+                        <strong>Prepared By</strong><br/>
+                        <i style="font-size: 10px;">(Signature, Full Name)</i>
+                        <br/><br/><br/><br/>
+                    </div>
+                    <div class="col-4">
+                        <strong>Chief Accountant</strong><br/>
+                        <i style="font-size: 10px;">(Signature, Full Name)</i>
+                        <br/><br/><br/><br/>
+                    </div>
+                    <div class="col-4">
+                        <strong>Director</strong><br/>
+                        <i style="font-size: 10px;">(Signature, Full Name, Stamp)</i>
+                        <br/><br/><br/><br/>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_financial_pdf">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="vn_accounting.report_financial_pdf_document"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- Report Action for PDF export -->
+    <record id="action_report_financial_pdf" model="ir.actions.report">
+        <field name="name">Export PDF</field>
+        <field name="model">financial.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">vn_accounting.report_financial_pdf</field>
+        <field name="report_file">vn_accounting.report_financial_pdf</field>
+    </record>
+
+</odoo>

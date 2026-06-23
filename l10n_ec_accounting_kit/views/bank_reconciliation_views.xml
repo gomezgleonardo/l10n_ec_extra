@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Bank Reconciliation Result List -->
+    <record id="view_bank_reconciliation_result_list" model="ir.ui.view">
+        <field name="name">bank.reconciliation.result.list</field>
+        <field name="model">bank.reconciliation.result</field>
+        <field name="arch" type="xml">
+            <list string="Bank Reconciliation Results" create="false" edit="false"
+                  decoration-success="state == 'reconciled'"
+                  decoration-info="state == 'matched'"
+                  decoration-muted="state == 'unmatched'">
+                <field name="date"/>
+                <field name="payment_ref" string="Payment Reference"/>
+                <field name="amount" sum="Total"/>
+                <field name="partner_id" optional="show"/>
+                <field name="matched_move_name" string="Matched Invoice"/>
+                <field name="matched_amount" string="Matched Amount" optional="show"/>
+                <field name="match_type" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'reconciled'"
+                       decoration-info="state == 'matched'"
+                       decoration-warning="state == 'unmatched'"/>
+                <field name="wizard_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Bank Reconciliation Wizard Form -->
+    <record id="view_bank_reconciliation_wizard_form" model="ir.ui.view">
+        <field name="name">bank.reconciliation.form</field>
+        <field name="model">bank.reconciliation</field>
+        <field name="arch" type="xml">
+            <form string="Bank Reconciliation">
+                <group>
+                    <group>
+                        <field name="journal_id"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="match_amount"/>
+                        <field name="match_ref"/>
+                        <field name="match_partner"/>
+                        <field name="tolerance"/>
+                    </group>
+                </group>
+                <group invisible="matched_count == 0">
+                    <div class="alert alert-info text-center" role="alert">
+                        <strong>Results:</strong>
+                        Matched <field name="matched_count" class="fw-bold" nolabel="1" widget="integer"/>
+                        / <field name="total_count" nolabel="1" widget="integer"/> bank statement lines
+                    </div>
+                </group>
+                <footer>
+                    <button string="Find Matches" name="action_match" type="object" class="btn-primary"/>
+                    <button string="Reconcile All" name="action_reconcile_matched" type="object"
+                            class="btn-success" invisible="matched_count == 0"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bank_reconciliation_wizard" model="ir.actions.act_window">
+        <field name="name">Bank Reconciliation</field>
+        <field name="res_model">bank.reconciliation</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ========== P&L / Balance Sheet view ========== -->
+    <record id="view_financial_report_pl_bs" model="ir.ui.view">
+        <field name="name">financial.report.line.pl.bs</field>
+        <field name="model">financial.report.line</field>
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <list string="Financial Report" create="0" edit="0" delete="0"
+                  decoration-bf="is_bold == True"
+                  default_order="sequence">
+                <header>
+                    <button name="action_export_excel" string="Export Excel" type="object" class="btn-success"/>
+                    <button name="action_export_pdf" string="Export PDF" type="object" class="btn-warning"/>
+                </header>
+                <field name="sequence" column_invisible="1"/>
+                <field name="is_bold" column_invisible="1"/>
+                <field name="level" column_invisible="1"/>
+                <field name="report_id" column_invisible="1"/>
+                <field name="account_code" string="Account Code" optional="show"/>
+                <field name="name" string="Description"/>
+                <field name="balance" string="Amount" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ========== Trial Balance view ========== -->
+    <record id="view_financial_report_trial_balance" model="ir.ui.view">
+        <field name="name">financial.report.line.trial.balance</field>
+        <field name="model">financial.report.line</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list string="Trial Balance" create="0" edit="0" delete="0"
+                  decoration-bf="is_bold == True"
+                  default_order="sequence">
+                <header>
+                    <button name="action_export_excel" string="Export Excel" type="object" class="btn-success"/>
+                    <button name="action_export_pdf" string="Export PDF" type="object" class="btn-warning"/>
+                </header>
+                <field name="sequence" column_invisible="1"/>
+                <field name="is_bold" column_invisible="1"/>
+                <field name="level" column_invisible="1"/>
+                <field name="report_id" column_invisible="1"/>
+                <field name="account_code" string="Account Code"/>
+                <field name="name" string="Account Name"/>
+                <field name="debit" string="Opening Debit" sum="Total"/>
+                <field name="credit" string="Opening Credit" sum="Total"/>
+                <field name="period_debit" string="Period Debit" sum="Total"/>
+                <field name="period_credit" string="Period Credit" sum="Total"/>
+                <field name="end_debit" string="Closing Debit" sum="Total"/>
+                <field name="end_credit" string="Closing Credit" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ========== General Ledger view ========== -->
+    <record id="view_financial_report_general_ledger" model="ir.ui.view">
+        <field name="name">financial.report.line.general.ledger</field>
+        <field name="model">financial.report.line</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <list string="General Ledger" create="0" edit="0" delete="0"
+                  decoration-bf="is_bold == True"
+                  default_order="sequence">
+                <header>
+                    <button name="action_export_excel" string="Export Excel" type="object" class="btn-success"/>
+                    <button name="action_export_pdf" string="Export PDF" type="object" class="btn-warning"/>
+                </header>
+                <field name="sequence" column_invisible="1"/>
+                <field name="is_bold" column_invisible="1"/>
+                <field name="level" column_invisible="1"/>
+                <field name="report_id" column_invisible="1"/>
+                <field name="date" string="Date"/>
+                <field name="account_code" string="Account Code"/>
+                <field name="move_name" string="Doc No."/>
+                <field name="partner_name" string="Partner" optional="show"/>
+                <field name="name" string="Description"/>
+                <field name="debit" string="Debit" sum="Total"/>
+                <field name="credit" string="Credit" sum="Total"/>
+                <field name="balance" string="Balance" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ========== Partner Ledger view ========== -->
+    <record id="view_financial_report_partner_ledger" model="ir.ui.view">
+        <field name="name">financial.report.line.partner.ledger</field>
+        <field name="model">financial.report.line</field>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <list string="Partner Reconciliation Ledger" create="0" edit="0" delete="0"
+                  decoration-bf="is_bold == True"
+                  default_order="sequence">
+                <header>
+                    <button name="action_export_excel" string="Export Excel" type="object" class="btn-success"/>
+                    <button name="action_export_pdf" string="Export PDF" type="object" class="btn-warning"/>
+                </header>
+                <field name="sequence" column_invisible="1"/>
+                <field name="is_bold" column_invisible="1"/>
+                <field name="level" column_invisible="1"/>
+                <field name="report_id" column_invisible="1"/>
+                <field name="date" string="Date"/>
+                <field name="account_code" string="Account Code"/>
+                <field name="move_name" string="Doc No."/>
+                <field name="name" string="Description"/>
+                <field name="debit" string="Debit" sum="Total"/>
+                <field name="credit" string="Credit" sum="Total"/>
+                <field name="balance" string="Balance" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ========== Aged Receivable/Payable view ========== -->
+    <record id="view_financial_report_aged" model="ir.ui.view">
+        <field name="name">financial.report.line.aged</field>
+        <field name="model">financial.report.line</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <list string="Aged Debt" create="0" edit="0" delete="0"
+                  decoration-bf="is_bold == True"
+                  default_order="sequence">
+                <header>
+                    <button name="action_export_excel" string="Export Excel" type="object" class="btn-success"/>
+                    <button name="action_export_pdf" string="Export PDF" type="object" class="btn-warning"/>
+                </header>
+                <field name="sequence" column_invisible="1"/>
+                <field name="is_bold" column_invisible="1"/>
+                <field name="level" column_invisible="1"/>
+                <field name="report_id" column_invisible="1"/>
+                <field name="name" string="Partner"/>
+                <field name="debit" string="Not Due" sum="Total"/>
+                <field name="credit" string="0-30 days" sum="Total"/>
+                <field name="period_debit" string="31-60 days" sum="Total"/>
+                <field name="period_credit" string="61-90 days" sum="Total"/>
+                <field name="end_debit" string="91-120 days" sum="Total"/>
+                <field name="end_credit" string="&gt;120 days" sum="Total"/>
+                <field name="balance" string="Total" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ========== Cash Flow Statement (B03-DN) view ========== -->
+    <record id="view_financial_report_cash_flow" model="ir.ui.view">
+        <field name="name">financial.report.line.cash.flow</field>
+        <field name="model">financial.report.line</field>
+        <field name="priority">60</field>
+        <field name="arch" type="xml">
+            <list string="Cash Flow Statement (B03-DN)" create="0" edit="0" delete="0"
+                  decoration-bf="is_bold == True"
+                  default_order="sequence">
+                <header>
+                    <button name="action_export_excel" string="Export Excel" type="object" class="btn-success"/>
+                    <button name="action_export_pdf" string="Export PDF" type="object" class="btn-warning"/>
+                </header>
+                <field name="sequence" column_invisible="1"/>
+                <field name="is_bold" column_invisible="1"/>
+                <field name="level" column_invisible="1"/>
+                <field name="report_id" column_invisible="1"/>
+                <field name="account_code" string="Code"/>
+                <field name="name" string="Indicator"/>
+                <field name="balance" string="Amount"/>
+            </list>
+        </field>
+    </record>
+
+</odoo>

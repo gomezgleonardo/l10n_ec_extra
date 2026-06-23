@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =================== Asset Category Views =================== -->
+    <record id="view_asset_category_form" model="ir.ui.view">
+        <field name="name">asset.category.form</field>
+        <field name="model">asset.category</field>
+        <field name="arch" type="xml">
+            <form string="Asset Category">
+                <sheet>
+                    <group>
+                        <group string="General Information">
+                            <field name="name"/>
+                            <field name="asset_type"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Accounts">
+                            <field name="journal_id"/>
+                            <field name="asset_account_id"/>
+                            <field name="depreciation_account_id"/>
+                            <field name="expense_account_id"/>
+                        </group>
+                    </group>
+                    <group string="Depreciation Setup">
+                        <group>
+                            <field name="method"/>
+                            <field name="useful_life"/>
+                        </group>
+                        <group>
+                            <field name="method_period"/>
+                            <field name="prorata"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_asset_category_list" model="ir.ui.view">
+        <field name="name">asset.category.list</field>
+        <field name="model">asset.category</field>
+        <field name="arch" type="xml">
+            <list string="Asset Categories">
+                <field name="name"/>
+                <field name="asset_type"/>
+                <field name="asset_account_id"/>
+                <field name="depreciation_account_id"/>
+                <field name="expense_account_id"/>
+                <field name="method"/>
+                <field name="useful_life"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- =================== Asset Form View =================== -->
+    <record id="view_asset_form" model="ir.ui.view">
+        <field name="name">asset.form</field>
+        <field name="model">asset</field>
+        <field name="arch" type="xml">
+            <form string="Fixed Asset">
+                <header>
+                    <button name="action_confirm" string="Confirm Usage"
+                            type="object" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="compute_depreciation_schedule" string="Calculate Depreciation Schedule"
+                            type="object" class="btn-secondary"
+                            invisible="state != 'draft' or method == 'production'"
+                            confirm="Recalculating the depreciation schedule will delete any unposted lines. Continue?"/>
+                    <button name="action_post_depreciation" string="Post Depreciation up to Today"
+                            type="object" class="btn-primary"
+                            invisible="state != 'open'"/>
+                    <button name="action_open_dispose_wizard" string="Thanh lý"
+                            type="object" class="btn-warning"
+                            invisible="state not in ('open', 'close')"/>
+                    <button name="action_open_production_wizard" string="Ghi KH sản lượng"
+                            type="object" class="btn-secondary"
+                            invisible="state != 'open' or method != 'production'"/>
+                    <button name="action_set_to_draft" string="Đưa về dự thảo"
+                            type="object" class="btn-link"
+                            invisible="state != 'open'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,open,close"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_entries" type="object"
+                                class="oe_stat_button" icon="fa-book"
+                                invisible="posted_count == 0">
+                            <field name="posted_count" widget="statinfo"
+                                   string="Bút toán"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Asset"/></h1>
+                        <field name="code" class="oe_inline"/>
+                    </div>
+                    <group>
+                        <group string="Asset Information">
+                            <field name="category_id"/>
+                            <field name="asset_type"/>
+                            <field name="partner_id"/>
+                            <field name="invoice_id"/>
+                            <field name="department"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="True"/>
+                        </group>
+                        <group string="Asset Values">
+                            <field name="original_value"/>
+                            <field name="salvage_value"/>
+                            <field name="accumulated_depreciation"/>
+                            <field name="book_value" class="fw-bold"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Asset Dates">
+                            <field name="purchase_date"/>
+                            <field name="start_date"/>
+                            <field name="dispose_date" invisible="state != 'disposed'"/>
+                        </group>
+                        <group string="Depreciation">
+                            <field name="method"/>
+                            <field name="useful_life" invisible="method == 'production'"/>
+                            <field name="method_period" invisible="method == 'production'"/>
+                            <field name="prorata" invisible="method == 'production'"/>
+                            <field name="production_capacity" invisible="method != 'production'"/>
+                        </group>
+                    </group>
+                    <group string="Accounts">
+                        <group>
+                            <field name="journal_id"/>
+                            <field name="asset_account_id"/>
+                        </group>
+                        <group>
+                            <field name="depreciation_account_id"/>
+                            <field name="expense_account_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Depreciation Schedule" name="depreciation">
+                            <field name="depreciation_line_ids" readonly="state != 'draft'">
+                                <list string="Depreciation Schedule" editable="bottom"
+                                      decoration-success="move_id"
+                                      decoration-muted="not move_id">
+                                    <field name="sequence" string="STT"/>
+                                    <field name="name"/>
+                                    <field name="depreciation_date"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="cumulative_amount"/>
+                                    <field name="remaining_value"/>
+                                    <field name="move_id" string="Move" optional="show"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <button name="action_create_move" type="object"
+                                            string="Create Move" icon="fa-check"
+                                            class="btn-link"
+                                            invisible="move_id"/>
+                                </list>
+                            </field>
+                            <field name="depreciation_count" invisible="True"/>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- =================== Asset List View =================== -->
+    <record id="view_asset_list" model="ir.ui.view">
+        <field name="name">asset.list</field>
+        <field name="model">asset</field>
+        <field name="arch" type="xml">
+            <list string="Tài sản cố định"
+                  decoration-success="state == 'open'"
+                  decoration-muted="state == 'disposed'"
+                  decoration-warning="state == 'close'">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="asset_type"/>
+                <field name="original_value" sum="Tổng nguyên giá"/>
+                <field name="accumulated_depreciation" sum="Tổng KH"/>
+                <field name="book_value" sum="Tổng GTCL"/>
+                <field name="purchase_date"/>
+                <field name="start_date" optional="hide"/>
+                <field name="method"/>
+                <field name="useful_life" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'open'"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'close'"
+                       decoration-danger="state == 'disposed'"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- =================== Asset Search View =================== -->
+    <record id="view_asset_search" model="ir.ui.view">
+        <field name="name">asset.search</field>
+        <field name="model">asset</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Ten/Ma"/>
+                <field name="code"/>
+                <field name="partner_id"/>
+                <field name="category_id"/>
+                <separator/>
+                <filter name="filter_draft" string="Du thao"
+                        domain="[('state','=','draft')]"/>
+                <filter name="filter_open" string="Dang su dung"
+                        domain="[('state','=','open')]"/>
+                <filter name="filter_close" string="Da KH het"
+                        domain="[('state','=','close')]"/>
+                <filter name="filter_disposed" string="Da thanh ly"
+                        domain="[('state','=','disposed')]"/>
+                <separator/>
+                <filter name="filter_tangible" string="Huu hinh"
+                        domain="[('asset_type','=','tangible')]"/>
+                <filter name="filter_intangible" string="Vo hinh"
+                        domain="[('asset_type','=','intangible')]"/>
+                <filter name="filter_finance_lease" string="Thue tai chinh"
+                        domain="[('asset_type','=','finance_lease')]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- =================== Dispose Wizard Form =================== -->
+    <record id="view_asset_dispose_wizard_form" model="ir.ui.view">
+        <field name="name">asset.dispose.wizard.form</field>
+        <field name="model">asset.dispose.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Asset Disposal">
+                <group>
+                    <group string="Asset Information">
+                        <field name="asset_id"/>
+                        <field name="asset_name" invisible="True"/>
+                        <field name="original_value"/>
+                        <field name="accumulated_dep"/>
+                        <field name="book_value" class="fw-bold text-danger"/>
+                        <field name="currency_id" invisible="True"/>
+                    </group>
+                    <group string="Liquidation Information">
+                        <field name="dispose_date"/>
+                        <field name="dispose_reason"/>
+                        <field name="sale_value"/>
+                    </group>
+                </group>
+                <group string="Accounting Entries">
+                    <group>
+                        <field name="loss_account_id"/>
+                    </group>
+                    <group>
+                        <field name="sale_account_id"
+                               invisible="sale_value == 0"/>
+                        <field name="gain_account_id"
+                               invisible="sale_value == 0"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_dispose" string="Confirmation of Liquidation"
+                            type="object" class="btn-primary btn-danger"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- =================== Production Wizard Form =================== -->
+    <record id="view_asset_production_wizard_form" model="ir.ui.view">
+        <field name="name">asset.production.wizard.form</field>
+        <field name="model">asset.production.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Depreciation Based on Production Volume">
+                <group>
+                    <group>
+                        <field name="asset_id"/>
+                        <field name="depreciation_date"/>
+                        <field name="currency_id" invisible="True"/>
+                    </group>
+                    <group>
+                        <field name="production_qty"/>
+                        <field name="amount"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Ghi nhận khấu hao"
+                            type="object" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- =================== Actions =================== -->
+    <record id="action_vn_asset" model="ir.actions.act_window">
+        <field name="name">Assets</field>
+        <field name="res_model">asset</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+               Create the first fixed asset
+            </p>
+            <p>Manage Assets and calculate depreciation according to regulations.</p>
+        </field>
+    </record>
+
+    <record id="action_vn_asset_category" model="ir.actions.act_window">
+        <field name="name">Asset Categories</field>
+        <field name="res_model">asset.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- =================== Menus =================== -->
+    <!-- Parent menu: Tài sản cố định under Invoicing (top level) -->
+    <menuitem id="menu_asset_root"
+        name="Assets"
+        parent="account.menu_finance"
+        sequence="6"/>
+
+    <menuitem id="menu_asset_list"
+        name="Asset List"
+        parent="menu_asset_root"
+        action="action_vn_asset"
+        sequence="1"/>
+
+    <menuitem id="menu_asset_category"
+        name="Asset Categories"
+        parent="menu_asset_root"
+        action="action_vn_asset_category"
+        sequence="10"/>
+</odoo>

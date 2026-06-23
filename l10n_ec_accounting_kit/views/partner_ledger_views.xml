@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =================== S31-DN: Sổ chi tiết công nợ =================== -->
+
+    <!-- Detail Ledger List View -->
+    <record id="view_partner_detail_ledger_list" model="ir.ui.view">
+        <field name="name">partner.detail.ledger.list</field>
+        <field name="model">partner.detail.ledger</field>
+        <field name="arch" type="xml">
+            <list string="Sổ chi tiết công nợ (S31-DN)" create="false" edit="false"
+                  decoration-info="is_opening" decoration-bf="is_total"
+                  decoration-success="debit > 0 and not is_opening and not is_total"
+                  decoration-danger="credit > 0 and not is_opening and not is_total">
+                <field name="partner_name" optional="show"/>
+                <field name="partner_vat" optional="hide"/>
+                <field name="date"/>
+                <field name="move_name" string="Số CT"/>
+                <field name="move_ref" string="Diễn giải"/>
+                <field name="account_code" string="TK đối ứng" optional="show"/>
+                <field name="debit" sum="Tổng Nợ"/>
+                <field name="credit" sum="Tổng Có"/>
+                <field name="balance" string="Số dư"/>
+                <field name="is_opening" column_invisible="True"/>
+                <field name="is_total" column_invisible="True"/>
+                <field name="move_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_partner_detail_ledger_search" model="ir.ui.view">
+        <field name="name">partner.detail.ledger.search</field>
+        <field name="model">partner.detail.ledger</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_name"/>
+                <field name="move_name"/>
+                <field name="move_ref"/>
+                <group>
+                    <filter name="group_partner" string="Đối tác" context="{'group_by': 'partner_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Detail Ledger Wizard -->
+    <record id="view_partner_detail_ledger_wizard_form" model="ir.ui.view">
+        <field name="name">partner.detail.ledger.wizard.form</field>
+        <field name="model">partner.detail.ledger.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Sổ chi tiết công nợ (S31-DN)">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="account_type" widget="radio"/>
+                        <field name="partner_ids" widget="many2many_tags"
+                               options="{'no_create': True}"
+                               placeholder="Để trống = tất cả"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Xem báo cáo" name="action_generate" type="object" class="btn-primary"/>
+                    <button string="Xuất Excel" name="action_export_excel" type="object" class="btn-secondary"/>
+                    <button string="Đóng" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_partner_detail_ledger_wizard" model="ir.actions.act_window">
+        <field name="name">Sổ chi tiết công nợ (S31-DN)</field>
+        <field name="res_model">partner.detail.ledger.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- =================== S32-DN: Bảng tổng hợp công nợ =================== -->
+
+    <!-- Summary Ledger List View -->
+    <record id="view_partner_summary_ledger_list" model="ir.ui.view">
+        <field name="name">partner.summary.ledger.list</field>
+        <field name="model">partner.summary.ledger</field>
+        <field name="arch" type="xml">
+            <list string="Bảng tổng hợp công nợ (S32-DN)" create="false" edit="false"
+                  decoration-bf="is_total">
+                <field name="partner_name"/>
+                <field name="partner_vat" optional="show"/>
+                <field name="open_debit" string="Dư Nợ ĐK" sum="Tổng"/>
+                <field name="open_credit" string="Dư Có ĐK" sum="Tổng"/>
+                <field name="period_debit" string="PS Nợ" sum="Tổng"/>
+                <field name="period_credit" string="PS Có" sum="Tổng"/>
+                <field name="close_debit" string="Dư Nợ CK" sum="Tổng"/>
+                <field name="close_credit" string="Dư Có CK" sum="Tổng"/>
+                <field name="is_total" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_partner_summary_ledger_search" model="ir.ui.view">
+        <field name="name">partner.summary.ledger.search</field>
+        <field name="model">partner.summary.ledger</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_name"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Summary Ledger Wizard -->
+    <record id="view_partner_summary_ledger_wizard_form" model="ir.ui.view">
+        <field name="name">partner.summary.ledger.wizard.form</field>
+        <field name="model">partner.summary.ledger.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bảng tổng hợp công nợ (S32-DN)">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="account_type" widget="radio"/>
+                        <field name="partner_ids" widget="many2many_tags"
+                               options="{'no_create': True}"
+                               placeholder="Để trống = tất cả"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Xem báo cáo" name="action_generate" type="object" class="btn-primary"/>
+                    <button string="Xuất Excel" name="action_export_excel" type="object" class="btn-secondary"/>
+                    <button string="Đóng" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_partner_summary_ledger_wizard" model="ir.actions.act_window">
+        <field name="name">Bảng tổng hợp công nợ (S32-DN)</field>
+        <field name="res_model">partner.summary.ledger.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

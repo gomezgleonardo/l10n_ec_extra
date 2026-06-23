@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Cash/Bank Book Line List View -->
+    <record id="view_cash_bank_book_line_list" model="ir.ui.view">
+        <field name="name">cash.bank.book.line.list</field>
+        <field name="model">cash.bank.book.line</field>
+        <field name="arch" type="xml">
+            <list string="Cash Book / Bank Book" create="0" edit="0" delete="0"
+                  decoration-bf="is_bold == True"
+                  default_order="sequence">
+                <header>
+                    <button name="action_export_excel" string="Export Excel"
+                            type="object" class="btn-success"/>
+                </header>
+                <field name="sequence" column_invisible="1"/>
+                <field name="is_bold" column_invisible="1"/>
+                <field name="book_id" column_invisible="1"/>
+                <field name="date" string="Date"/>
+                <field name="move_name" string="Document Number"/>
+                <field name="partner_name" string="Partner" optional="show"/>
+                <field name="name" string="Description"/>
+                <field name="debit" string="Receipt" sum="Total Receipt"/>
+                <field name="credit" string="Payment" sum="Total Payment"/>
+                <field name="balance" string="Balance"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Wizard Form -->
+    <record id="view_cash_bank_book_wizard_form" model="ir.ui.view">
+        <field name="name">cash.bank.book.wizard.form</field>
+        <field name="model">cash.bank.book.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Cash Book / Bank Book">
+                <group>
+                    <group>
+                        <field name="book_type" readonly="1"/>
+                        <field name="journal_id"/>
+                    </group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_generate" string="View Report"
+                            type="object" class="btn-primary"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_cash_book_wizard" model="ir.actions.act_window">
+        <field name="name">Cash Book</field>
+        <field name="res_model">cash.bank.book.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_book_type': 'cash'}</field>
+    </record>
+
+    <record id="action_bank_book_wizard" model="ir.actions.act_window">
+        <field name="name">Bank Book</field>
+        <field name="res_model">cash.bank.book.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_book_type': 'bank'}</field>
+    </record>
+
+</odoo>
