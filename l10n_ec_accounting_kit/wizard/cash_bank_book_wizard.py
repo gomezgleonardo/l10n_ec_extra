@@ -53,7 +53,7 @@ class CashBankBookWizard(models.TransientModel):
             "res_model": "cash.bank.book.line",
             "view_mode": "list",
             "views": [
-                (self.env.ref("vn_accounting.view_cash_bank_book_line_list").id, "list")
+                (self.env.ref("l10n_ec_accounting_kit.view_cash_bank_book_line_list").id, "list")
             ],
             "domain": [("book_id", "=", book.id)],
         }

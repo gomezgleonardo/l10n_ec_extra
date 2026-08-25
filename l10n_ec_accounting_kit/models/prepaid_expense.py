@@ -4,8 +4,8 @@ from odoo.models import Constraint
 from dateutil.relativedelta import relativedelta
 
 
-class VnPrepaidExpense(models.Model):
-    _name = 'vn.prepaid.expense'
+class PrepaidExpense(models.Model):
+    _name = 'prepaid.expense'
     _description = 'Prepaid Expense'
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'code'
@@ -57,7 +57,7 @@ class VnPrepaidExpense(models.Model):
     currency_id = fields.Many2one('res.currency', related='company_id.currency_id')
 
     # Lines
-    line_ids = fields.One2many('vn.prepaid.expense.line', 'prepaid_id',
+    line_ids = fields.One2many('prepaid.expense.line', 'prepaid_id',
                                string='Allocation Schedule')
     line_count = fields.Integer(compute='_compute_line_counts')
     posted_count = fields.Integer(compute='_compute_line_counts')
@@ -66,7 +66,7 @@ class VnPrepaidExpense(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             if vals.get('code', 'New') == 'New':
-                vals['code'] = self.env['ir.sequence'].next_by_code('vn.prepaid.expense') or 'New'
+                vals['code'] = self.env['ir.sequence'].next_by_code('prepaid.expense') or 'New'
         return super().create(vals_list)
 
     @api.depends('total_amount', 'allocation_months')
@@ -128,7 +128,7 @@ class VnPrepaidExpense(models.Model):
                 'amount': amount,
             })
 
-        self.env['vn.prepaid.expense.line'].create(lines)
+        self.env['prepaid.expense.line'].create(lines)
 
     def action_post_allocation(self):
         """Post all due allocation entries."""
@@ -150,12 +150,12 @@ class VnPrepaidExpense(models.Model):
             rec.state = 'draft'
 
 
-class VnPrepaidExpenseLine(models.Model):
-    _name = 'vn.prepaid.expense.line'
+class PrepaidExpenseLine(models.Model):
+    _name = 'prepaid.expense.line'
     _description = 'Prepaid Expense Allocation Line'
     _order = 'sequence'
 
-    prepaid_id = fields.Many2one('vn.prepaid.expense', string='Prepaid Expense',
+    prepaid_id = fields.Many2one('prepaid.expense', string='Prepaid Expense',
                                  ondelete='cascade', required=True)
     sequence = fields.Integer('Sequence')
     name = fields.Char('Description')

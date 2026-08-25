@@ -140,13 +140,13 @@
         </field>
     </record>
 
-    <!-- ========== Cash Flow Statement (B03-DN) view ========== -->
+    <!-- ========== Cash Flow Statement view ========== -->
     <record id="view_financial_report_cash_flow" model="ir.ui.view">
         <field name="name">financial.report.line.cash.flow</field>
         <field name="model">financial.report.line</field>
         <field name="priority">60</field>
         <field name="arch" type="xml">
-            <list string="Cash Flow Statement (B03-DN)" create="0" edit="0" delete="0"
+            <list string="Cash Flow Statement" create="0" edit="0" delete="0"
                   decoration-bf="is_bold == True"
                   default_order="sequence">
                 <header>

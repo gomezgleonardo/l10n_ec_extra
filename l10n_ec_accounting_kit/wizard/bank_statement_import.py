@@ -39,6 +39,41 @@ class BankStatementImport(models.TransientModel):
     col_ref = fields.Integer(string='Reference Column (leave empty to skip)', default=-1)
     skip_header = fields.Boolean(string='Skip Header', default=True)
 
+    @api.model
+    def _parse_amount_string(self, raw):
+        """Normalize a numeric string to float-parseable form.
+
+        Handles thousand/decimal separators in either convention:
+        - '1.234.567' / '1.234.567,89' (dot thousands)
+        - '1,234,567' / '1,234,567.89' (comma thousands)
+        Returns None if the value cannot be interpreted.
+        """
+        value = raw.replace(' ', '').replace('\xa0', '')
+        # Accounting negatives are wrapped by the caller; ignore parens here
+        value = value.lstrip('(').rstrip(')')
+        has_dot = '.' in value
+        has_comma = ',' in value
+        if has_dot and has_comma:
+            # The rightmost separator is the decimal one
+            if value.rfind(',') > value.rfind('.'):
+                value = value.replace('.', '').replace(',', '.')
+            else:
+                value = value.replace(',', '')
+        elif has_comma:
+            # Comma only: decimal if it looks like a decimal part (max 2 digits)
+            parts = value.split(',')
+            if len(parts) == 2 and len(parts[1]) in (1, 2):
+                value = value.replace(',', '.')
+            else:
+                value = value.replace(',', '')
+        elif has_dot:
+            # Dot only: decimal if single and short fractional part,
+            # otherwise treat dots as thousands separators
+            parts = value.split('.')
+            if not (len(parts) == 2 and len(parts[1]) in (1, 2)):
+                value = value.replace('.', '')
+        return value or None
+
     def action_import(self):
         self.ensure_one()
 
@@ -93,15 +128,19 @@ class BankStatementImport(models.TransientModel):
                 errors.append(_("Row %d: date '%s' is not in the correct format %s") % (idx, date_str, self.date_format))
                 continue
 
-            # Parse amount
-            amount_str = row[self.col_amount].strip().replace('.', '').replace(',', '.')
-            # Handle accounting format: (1234.56) = -1234.56
-            if amount_str.startswith('(') and amount_str.endswith(')'):
-                amount_str = '-' + amount_str[1:-1]
+            # Parse amount (accounting format: (1234.56) = -1234.56)
+            raw_amount = row[self.col_amount].strip()
+            is_paren_negative = raw_amount.startswith('(') and raw_amount.endswith(')')
+            amount_str = self._parse_amount_string(raw_amount)
+            if amount_str is None:
+                errors.append(_("Row %d: amount '%s' is not a valid number") % (idx, raw_amount))
+                continue
+            if is_paren_negative:
+                amount_str = '-' + amount_str
             try:
                 amount = float(amount_str)
             except ValueError:
-                errors.append(_("Row %d: amount '%s' is not a valid number") % (idx, row[self.col_amount].strip()))
+                errors.append(_("Row %d: amount '%s' is not a valid number") % (idx, raw_amount))
                 continue
 
             if amount == 0:
@@ -136,7 +175,7 @@ class BankStatementImport(models.TransientModel):
 
         return {
             'type': 'ir.actions.act_window',
-            'name': _("Sao kê đã import (%d dòng)") % len(created_lines),
+            'name': _("Imported bank statement lines (%d)") % len(created_lines),
             'res_model': 'account.bank.statement.line',
             'view_mode': 'list,form',
             'domain': [('id', 'in', created_lines.ids)],

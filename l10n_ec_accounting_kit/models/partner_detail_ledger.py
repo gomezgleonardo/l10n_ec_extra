@@ -14,13 +14,13 @@ except ImportError:
 
 
 class PartnerDetailLedger(models.TransientModel):
-    """Partner detail ledger - Form S31-DN (TT 200/2014).
+    """Partner detail ledger.
 
     Shows detailed receivable/payable transactions per partner
     with opening balance, period movements, and closing balance.
     """
     _name = 'partner.detail.ledger'
-    _description = 'Partner Detail Ledger (S31-DN)'
+    _description = 'Partner Detail Ledger'
     _order = 'partner_name, date'
 
     wizard_id = fields.Many2one('partner.detail.ledger.wizard', ondelete='cascade')
@@ -168,7 +168,7 @@ class PartnerDetailLedgerWizard(models.TransientModel):
         self.env['partner.detail.ledger'].create(lines)
 
         return {
-            'name': _("Partner Detail Ledger (S31-DN)"),
+            'name': _("Partner Detail Ledger"),
             'type': 'ir.actions.act_window',
             'res_model': 'partner.detail.ledger',
             'view_mode': 'list',
@@ -182,11 +182,11 @@ class PartnerDetailLedgerWizard(models.TransientModel):
         if not self.line_ids:
             self.action_generate()
         if not openpyxl:
-            raise UserError("openpyxl library required for Excel export.")
+            raise UserError(_("openpyxl library required for Excel export."))
 
         wb = openpyxl.Workbook()
         ws = wb.active
-        ws.title = 'S31-DN'
+        ws.title = 'Partner Detail Ledger'
 
         header_font = Font(bold=True, size=11)
         title_font = Font(bold=True, size=14)
@@ -247,7 +247,7 @@ class PartnerDetailLedgerWizard(models.TransientModel):
         output = io.BytesIO()
         wb.save(output)
         self.excel_file = base64.b64encode(output.getvalue())
-        self.excel_filename = f'S31_DN_{self.date_from}_{self.date_to}.xlsx'
+        self.excel_filename = f'Partner_Detail_Ledger_{self.date_from}_{self.date_to}.xlsx'
 
         return {
             'type': 'ir.actions.act_url',
@@ -257,13 +257,13 @@ class PartnerDetailLedgerWizard(models.TransientModel):
         }
 
 
-class VnPartnerSummaryLedger(models.TransientModel):
-    """Partner summary ledger - Form S32-DN (TT 200/2014).
+class PartnerSummaryLedger(models.TransientModel):
+    """Partner summary ledger.
 
     Summary of receivable/payable by partner with opening, period, closing.
     """
     _name = 'partner.summary.ledger'
-    _description = 'Partner Summary Ledger (S32-DN)'
+    _description = 'Partner Summary Ledger'
     _order = 'partner_name'
 
     wizard_id = fields.Many2one('partner.summary.ledger.wizard', ondelete='cascade')
@@ -279,7 +279,7 @@ class VnPartnerSummaryLedger(models.TransientModel):
     is_total = fields.Boolean(readonly=True)
 
 
-class VnPartnerSummaryLedgerWizard(models.TransientModel):
+class PartnerSummaryLedgerWizard(models.TransientModel):
     _name = 'partner.summary.ledger.wizard'
     _description = 'Partner Summary Ledger Parameters'
 
@@ -395,7 +395,7 @@ class VnPartnerSummaryLedgerWizard(models.TransientModel):
         self.env['partner.summary.ledger'].create(lines)
 
         return {
-            'name': _("Partner Summary Ledger (S32-DN)"),
+            'name': _("Partner Summary Ledger"),
             'type': 'ir.actions.act_window',
             'res_model': 'partner.summary.ledger',
             'view_mode': 'list',
@@ -408,11 +408,11 @@ class VnPartnerSummaryLedgerWizard(models.TransientModel):
         if not self.line_ids:
             self.action_generate()
         if not openpyxl:
-            raise UserError("openpyxl library required for Excel export.")
+            raise UserError(_("openpyxl library required for Excel export."))
 
         wb = openpyxl.Workbook()
         ws = wb.active
-        ws.title = 'S32-DN'
+        ws.title = 'Partner Summary Ledger'
 
         title_font = Font(bold=True, size=14)
         border = Border(
@@ -475,7 +475,7 @@ class VnPartnerSummaryLedgerWizard(models.TransientModel):
         output = io.BytesIO()
         wb.save(output)
         self.excel_file = base64.b64encode(output.getvalue())
-        self.excel_filename = f'S32_DN_{self.date_from}_{self.date_to}.xlsx'
+        self.excel_filename = f'Partner_Summary_Ledger_{self.date_from}_{self.date_to}.xlsx'
 
         return {
             'type': 'ir.actions.act_url',

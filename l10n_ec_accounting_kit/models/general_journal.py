@@ -1,4 +1,5 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 import base64
 import io
@@ -6,13 +7,14 @@ import io
 try:
     import openpyxl
     from openpyxl.styles import Font, Alignment, PatternFill
+    from openpyxl.utils import get_column_letter
 except ImportError:
     openpyxl = None
 
 
 class GeneralJournal(models.TransientModel):
     _name = "general.journal"
-    _description = "General Journal (S03a-DN)"
+    _description = "General Journal"
 
     name = fields.Char(string="Journal Name", default="General Journal")
     date_from = fields.Date(string="From Date", required=True)
@@ -29,14 +31,16 @@ class GeneralJournal(models.TransientModel):
     )
 
     def generate_lines(self):
-        """Generate general journal lines (General Journal S03a-DN)."""
+        """Generate general journal lines."""
         self.ensure_one()
         self.line_ids.unlink()
         company_id = self.company_id.id or self.env.company.id
+        code_key = str((self.company_id or self.env.company).root_id.id)
+        lang = self.env.lang or 'en_US'
 
         # Build journal filter
         journal_clause = ""
-        params = [company_id, self.date_from, self.date_to]
+        params = [code_key, lang, company_id, self.date_from, self.date_to]
         if self.journal_ids:
             journal_clause = "AND am.journal_id IN %s"
             params.append(tuple(self.journal_ids.ids))
@@ -46,8 +50,8 @@ class GeneralJournal(models.TransientModel):
                 am.date,
                 am.name AS move_name,
                 COALESCE(aml.name, '') AS description,
-                aa.code_store->>'1' AS account_code,
-                COALESCE(aa.name->>'vi_VN', aa.name->>'en_US', '') AS account_name,
+                aa.code_store->>%s AS account_code,
+                COALESCE(aa.name->>%s, aa.name->>'en_US', '') AS account_name,
                 COALESCE(rp.name, '') AS partner_name,
                 aml.debit,
                 aml.credit
@@ -134,7 +138,7 @@ class GeneralJournal(models.TransientModel):
         self.env["general.journal.line"].create(lines)
 
 
-class VnGeneralJournalLine(models.TransientModel):
+class GeneralJournalLine(models.TransientModel):
     _name = "general.journal.line"
     _description = "General Journal Line"
     _order = "sequence"
@@ -148,19 +152,24 @@ class VnGeneralJournalLine(models.TransientModel):
     name = fields.Char(string="Description")
     account_code = fields.Char(string="Account Code")
     partner_name = fields.Char(string="Partner")
-    debit = fields.Float(string="Debit", digits=(16, 0))
-    credit = fields.Float(string="Credit", digits=(16, 0))
+    debit = fields.Float(string="Debit")
+    credit = fields.Float(string="Credit")
     is_bold = fields.Boolean(default=False)
     level = fields.Integer(default=2)
 
     def action_export_excel(self):
-        """Export general journal to Excel (S03a-DN format)."""
-        lines = self.search(
-            self.env.context.get("active_domain", []), order="sequence"
-        )
+        """Export general journal to Excel."""
+        domain = self.env.context.get('active_domain')
+        if not domain:
+            if not self:
+                raise UserError(_("Cannot create Excel file."))
+            domain = [('id', 'in', self.ids)]
+        lines = self.search(domain, order='sequence')
+        parent_ids = {pid for pid in self.mapped('journal_report_id').ids if pid}
+        if parent_ids:
+            lines = lines.filtered(lambda l: l.journal_report_id.id in parent_ids)
         if not lines or openpyxl is None:
-            from odoo.exceptions import UserError
-            raise UserError("Cannot create Excel file.")
+            raise UserError(_("Cannot create Excel file."))
 
         report = lines[0].journal_report_id
         wb = openpyxl.Workbook()
@@ -205,7 +214,7 @@ class VnGeneralJournalLine(models.TransientModel):
             cell.font = col_font
             cell.fill = col_fill
             cell.alignment = Alignment(horizontal="center")
-            ws.column_dimensions[chr(64 + col_idx) if col_idx <= 26 else ""].width = width
+            ws.column_dimensions[get_column_letter(col_idx)].width = width
 
         # Data rows
         for row_idx, line in enumerate(lines, start=5):

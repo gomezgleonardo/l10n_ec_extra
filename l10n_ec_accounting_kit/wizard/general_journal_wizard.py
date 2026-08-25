@@ -3,7 +3,7 @@ from odoo import fields, models
 
 class GeneralJournalWizard(models.TransientModel):
     _name = "general.journal.wizard"
-    _description = "Wizard mở Sổ nhật ký chung"
+    _description = "General Journal Wizard"
 
     date_from = fields.Date(
         string="Date From", required=True,
@@ -14,8 +14,8 @@ class GeneralJournalWizard(models.TransientModel):
         default=fields.Date.today,
     )
     journal_ids = fields.Many2many(
-        "account.journal", string="Sổ nhật ký",
-        help="Để trống để lấy tất cả",
+        "account.journal", string="Journals",
+        help="Leave empty to include all journals",
     )
 
     def action_generate(self):
@@ -34,7 +34,7 @@ class GeneralJournalWizard(models.TransientModel):
             "res_model": "general.journal.line",
             "view_mode": "list",
             "views": [
-                (self.env.ref("vn_accounting.view_general_journal_line_list").id, "list")
+                (self.env.ref("l10n_ec_accounting_kit.view_general_journal_line_list").id, "list")
             ],
             "domain": [("journal_report_id", "=", report.id)],
             "context": {"no_breadcrumbs": False},

@@ -5,7 +5,7 @@
         <field name="name">general.journal.line.list</field>
         <field name="model">general.journal.line</field>
         <field name="arch" type="xml">
-            <list string="General Journal (S03a-DN)"
+            <list string="General Journal"
                   decoration-bf="is_bold"
                   decoration-info="level == 1"
                   decoration-danger="level == 0"

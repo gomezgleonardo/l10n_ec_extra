@@ -10,10 +10,11 @@ msgstr ""
 "PO-Revision-Date: 2026-06-20 22:38+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: es_EC\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: l10n_ec_accounting_kit
 #. odoo-python
@@ -24,18 +25,8 @@ msgid ""
 msgstr "... y %d errores más"
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "&gt;120 ngày"
-msgstr ">120 ngày"
-
-#. module: l10n_ec_accounting_kit
 #: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_aged
 msgid "0-30 days"
-msgstr "0-30 días"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "0-30 ngày"
 msgstr "0-30 días"
 
 #. module: l10n_ec_accounting_kit
@@ -44,62 +35,14 @@ msgid "31-60 days"
 msgstr "31-60 días"
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "31-60 ngày"
-msgstr "31-60 días"
-
-#. module: l10n_ec_accounting_kit
 #: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_aged
 msgid "61-90 days"
 msgstr "61-90 días"
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "61-90 ngày"
-msgstr "61-90 ngáy"
-
-#. module: l10n_ec_accounting_kit
 #: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_aged
 msgid "91-120 days"
 msgstr "91-120 días"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "91-120 ngày"
-msgstr "91-120 ngáy"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid ""
-"<strong>Giám đốc</strong><br/>\n"
-"                        <i style=\"font-size: 10px;\">(Ký, họ tên, đóng dấu)</i>\n"
-"                        <br/><br/><br/><br/>"
-msgstr ""
-"<strong>Giám đốc</strong><br/>\n"
-"                        <i style=\"font-size: 10px;\">(Ký, họ tên, đóng dấu)</i>\n"
-"                        <br/>><br/><br/><br/>"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid ""
-"<strong>Kế toán trưởng</strong><br/>\n"
-"                        <i style=\"font-size: 10px;\">(Ký, họ tên)</i>\n"
-"                        <br/><br/><br/><br/>"
-msgstr ""
-"<strong>Kế toán trưởng</strong><br/>\n"
-"                        <i style=\"font-size: 10px;\">(Ký, họ tên)</i>\n"
-"                        <br/>><br/><br/><br/>"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid ""
-"<strong>Người lập</strong><br/>\n"
-"                        <i style=\"font-size: 10px;\">(Ký, họ tên)</i>\n"
-"                        <br/><br/><br/><br/>"
-msgstr ""
-"<strong>Người lập</strong><br/>\n"
-"                        <i style=\"font-size: 10px;\">(Ký, họ tên)</i>\n"
-"                        <br/>><br/><br/><br/>"
 
 #. module: l10n_ec_accounting_kit
 #: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_statement_import_form
@@ -329,27 +272,6 @@ msgid "Annually"
 msgstr "Anualmente"
 
 #. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_res_config_settings__fiscalyear_lock_date
-msgid ""
-"Any entry up to and including that date will be postponed to a later time, "
-"in accordance with its journal's sequence."
-msgstr ""
-"Cualquier entrada hasta esa fecha inclusive se pospondrá para un momento "
-"posterior, de acuerdo con la secuencia de su diario."
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_res_config_settings__tax_lock_date
-msgid ""
-"Any entry with taxes up to and including that date will be postponed to a "
-"later time, in accordance with its journal's sequence. The tax lock date is "
-"automatically set when the tax closing entry is posted."
-msgstr ""
-"Cualquier asiento con impuestos hasta esa fecha inclusive se pospondrá para "
-"un momento posterior, de acuerdo con la secuencia de su diario. La fecha de "
-"bloqueo de impuestos se establece automáticamente cuando se publica el "
-"asiento de cierre de impuestos."
-
-#. module: l10n_ec_accounting_kit
 #: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_depreciation_line__asset_id
 #: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
 msgid "Asset"
@@ -526,33 +448,6 @@ msgid "Book Value"
 msgstr "Valor en libros"
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "Báo cáo tài chính"
-msgstr "Báo cáo tài chính"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
-msgid "Bút toán"
-msgstr "pero toan"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_partner_summary_ledger_wizard
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_list
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_wizard_form
-msgid "Bảng tổng hợp công nợ (S32-DN)"
-msgstr "Bảng tổng hợp công nợ (S32-DN)"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "CK Có"
-msgstr "CK Co"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "CK Nợ"
-msgstr "CK Nợ"
-
-#. module: l10n_ec_accounting_kit
 #: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_statement_import_form
 msgid "CSV Configuration"
 msgstr "Configuración CSV"
@@ -623,20 +518,14 @@ msgstr "Libro de Caja/Libro Bancario"
 
 #. module: l10n_ec_accounting_kit
 #: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report__report_type__cash_flow
-msgid "Cash Flow Report (B03-DN)"
-msgstr "Informe de Flujo de Caja (B03-DN)"
+msgid "Cash Flow Statement (Direct Method)"
+msgstr "Informe de Flujo de Caja"
 
 #. module: l10n_ec_accounting_kit
 #: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__financial_report_wizard__report_type__cash_flow
 #: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_report_cash_flow
 msgid "Cash Flow Statement"
 msgstr "Estado de flujo de efectivo"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_financial_report_cash_flow
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_cash_flow
-msgid "Cash Flow Statement (B03-DN)"
-msgstr "Estado de flujo de efectivo (B03-DN)"
 
 #. module: l10n_ec_accounting_kit
 #: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__cash_bank_book__book_type__cash
@@ -667,11 +556,6 @@ msgstr "Categoría"
 #: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_category__name
 msgid "Category Name"
 msgstr "Nombre de categoría"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "Chưa đến hạn"
-msgstr "Chưa đến hạn"
 
 #. module: l10n_ec_accounting_kit
 #: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_bank_reconciliation_wizard_form
@@ -834,11 +718,6 @@ msgstr "Asignación acumulativa"
 #: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__currency_id
 msgid "Currency"
 msgstr "Divisa"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "Có"
-msgstr "Co"
 
 #. module: l10n_ec_accounting_kit
 #: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_statement_import__date_format__%d-%m-%y
@@ -1084,12 +963,6 @@ msgid "Disposed"
 msgstr "Dispuesto"
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_list
-msgid "Diễn giải"
-msgstr "Diễn giải"
-
-#. module: l10n_ec_accounting_kit
 #: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_general_ledger
 #: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_financial_report_partner_ledger
 msgid "Doc No."
@@ -1115,26 +988,6 @@ msgstr "Borrador"
 #: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_search
 msgid "Du thao"
 msgstr "Du Thao"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_list
-msgid "Dư Có CK"
-msgstr "Dư Có CK"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_list
-msgid "Dư Có ĐK"
-msgstr "Dư Có ĐK"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_list
-msgid "Dư Nợ CK"
-msgstr "Dư Nợ CK"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_list
-msgid "Dư Nợ ĐK"
-msgstr "Dư Nợ ĐK"
 
 #. module: l10n_ec_accounting_kit
 #: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_partner_detail_ledger__move_id
@@ -1349,12 +1202,6 @@ msgid "General Journal"
 msgstr "Diario general"
 
 #. module: l10n_ec_accounting_kit
-#: model:ir.model,name:l10n_ec_accounting_kit.model_general_journal
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_general_journal_line_list
-msgid "General Journal (S03a-DN)"
-msgstr "Diario general (S03a-DN)"
-
-#. module: l10n_ec_accounting_kit
 #: model:ir.model,name:l10n_ec_accounting_kit.model_general_journal_line
 msgid "General Journal Line"
 msgstr "Línea de diario general"
@@ -1369,26 +1216,6 @@ msgid "General Ledger"
 msgstr "Libro mayor"
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
-msgid "Ghi KH sản lượng"
-msgstr "Ghi KH sản lượng"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_asset_dispose_wizard__loss_account_id
-msgid "Ghi nhận giá trị còn lại - thường dùng  TK 811"
-msgstr "Ghi nhận giá trị còn lại - thường dùng TK 811"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_production_wizard_form
-msgid "Ghi nhận khấu hao"
-msgstr "Ghi nhận khấu hao"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_asset_dispose_wizard__gain_account_id
-msgid "Ghi nhận thu nhập thanh lý - thường dùng TK 711"
-msgstr "Ghi nhận thu nhập thanh lý - thường dùng TK 711"
-
-#. module: l10n_ec_accounting_kit
 #: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__has_message
 #: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__has_message
 msgid "Has Message"
@@ -1398,17 +1225,6 @@ msgstr "Tiene mensaje"
 #: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_search
 msgid "Huu hinh"
 msgstr "Huu hinh"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__dispose_reason
-msgid "Hình thức"
-msgstr "Hình thức"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_dispose_wizard_form
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_production_wizard_form
-msgid "Hủy"
-msgstr "Hủy"
 
 #. module: l10n_ec_accounting_kit
 #: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset__id
@@ -1549,16 +1365,6 @@ msgid "Journal Name"
 msgstr "Nombre de la revista"
 
 #. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_res_config_settings__fiscalyear_lock_date
-msgid "Khóa sổ cho tất cả"
-msgstr "Khóa sổ cho tất cả"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_res_config_settings__tax_lock_date
-msgid "Khóa sổ thuế"
-msgstr "Khóa sổ thuế"
-
-#. module: l10n_ec_accounting_kit
 #: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_statement_import__col_label
 msgid "Label Column"
 msgstr "Columna de etiqueta"
@@ -1662,11 +1468,6 @@ msgstr "Información de liquidación"
 
 #. module: l10n_ec_accounting_kit
 #: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_account_config_lock_dates
-msgid "Lock All"
-msgstr "Bloquear todo"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_account_config_lock_dates
 msgid "Lock Date"
 msgstr "Fecha de bloqueo"
 
@@ -1756,11 +1557,6 @@ msgid "My Activity Deadline"
 msgstr "Fecha límite de mi actividad"
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "Mã TK"
-msgstr "Mamá TK"
-
-#. module: l10n_ec_accounting_kit
 #: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_prepaid_expense_search
 msgid "Name/Code"
 msgstr "Nombre/Código"
@@ -1788,26 +1584,6 @@ msgstr "Resumen de la próxima actividad"
 #: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense__activity_type_id
 msgid "Next Activity Type"
 msgstr "Siguiente tipo de actividad"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "Ngày"
-msgstr "Ngay"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_production_wizard__depreciation_date
-msgid "Ngày ghi nhận"
-msgstr "Ngày ghi nhận"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__dispose_date
-msgid "Ngày thanh lý"
-msgstr "Ngày thanh lý"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset_dispose_wizard__dispose_reason__sold
-msgid "Nhượng bán"
-msgstr "Nhượng ban"
 
 #. module: l10n_ec_accounting_kit
 #. odoo-python
@@ -1881,16 +1657,6 @@ msgid "Number of months for allocation"
 msgstr "Número de meses para la asignación"
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "Nội dung"
-msgstr "Nuevo estiércol"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "Nợ"
-msgstr "No"
-
-#. module: l10n_ec_accounting_kit
 #. odoo-python
 #: code:addons/l10n_ec_accounting_kit/models/prepaid_expense.py:0
 msgid "Only Draft prepaid expenses can be confirmed."
@@ -1942,18 +1708,6 @@ msgid "Original Value"
 msgstr "Valor original"
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_list
-msgid "PS Có"
-msgstr "PS Có"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_list
-msgid "PS Nợ"
-msgstr "PD No"
-
-#. module: l10n_ec_accounting_kit
 #: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_bank_reconciliation_result__partner_id
 #: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_cash_bank_book_line__partner_name
 #: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_financial_report__partner_id
@@ -1979,8 +1733,8 @@ msgstr "Socio + Monto"
 #. odoo-python
 #: code:addons/l10n_ec_accounting_kit/models/partner_detail_ledger.py:0
 #: model:ir.model,name:l10n_ec_accounting_kit.model_partner_detail_ledger
-msgid "Partner Detail Ledger (S31-DN)"
-msgstr "Libro mayor de detalles del socio (S31-DN)"
+msgid "Partner Detail Ledger"
+msgstr "Libro mayor de detalles del socio"
 
 #. module: l10n_ec_accounting_kit
 #: model:ir.model,name:l10n_ec_accounting_kit.model_partner_detail_ledger_wizard
@@ -2019,8 +1773,8 @@ msgstr "Informes de socios"
 #. odoo-python
 #: code:addons/l10n_ec_accounting_kit/models/partner_detail_ledger.py:0
 #: model:ir.model,name:l10n_ec_accounting_kit.model_partner_summary_ledger
-msgid "Partner Summary Ledger (S32-DN)"
-msgstr "Libro mayor de resumen de socios (S32-DN)"
+msgid "Partner Summary Ledger"
+msgstr "Libro mayor de resumen de socios"
 
 #. module: l10n_ec_accounting_kit
 #: model:ir.model,name:l10n_ec_accounting_kit.model_partner_summary_ledger_wizard
@@ -2312,12 +2066,6 @@ msgid "Salvage Value"
 msgstr "Valor de rescate"
 
 #. module: l10n_ec_accounting_kit
-#. odoo-python
-#: code:addons/l10n_ec_accounting_kit/wizard/bank_statement_import.py:0
-msgid "Sao kê đã import (%d dòng)"
-msgstr "Importación de sao kê đã (%d dòng)"
-
-#. module: l10n_ec_accounting_kit
 #: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_statement_import__delimiter__;
 msgid "Semicolon (;)"
 msgstr "Punto y coma (;)"
@@ -2329,13 +2077,6 @@ msgstr "Punto y coma (;)"
 #: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_vn_prepaid_expense_line__sequence
 msgid "Sequence"
 msgstr "Secuencia"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_account_config_lock_dates
-msgid "Set the lock date to prevent editing old journal entries."
-msgstr ""
-"Establezca la fecha de bloqueo para evitar la edición de entradas de diario "
-"antiguas."
 
 #. module: l10n_ec_accounting_kit
 #: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_general_journal_wizard_form
@@ -2374,75 +2115,6 @@ msgid "Supplier"
 msgstr "Proveedor"
 
 #. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_production_wizard__production_qty
-msgid "Sản lượng kỳ này"
-msgstr "Sản lượng kỳ này"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_list
-msgid "Số CT"
-msgstr "CT"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_list
-msgid "Số dư"
-msgstr "Số dư"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_production_wizard__amount
-msgid "Số khấu hao"
-msgstr "Số khấu hao"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "Số tiền"
-msgstr "Số tiền"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__sale_value
-msgid "Số tiền thu được"
-msgstr "Số tiền jue được"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.actions.act_window,name:l10n_ec_accounting_kit.action_partner_detail_ledger_wizard
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_list
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_wizard_form
-msgid "Sổ chi tiết công nợ (S31-DN)"
-msgstr "Sổ chi tiết công nợ (S31-DN)"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_wizard__journal_ids
-msgid "Sổ nhật ký"
-msgstr "Sổ nhật ký"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__loss_account_id
-msgid "TK chi phí khác (811)"
-msgstr "TK chi phí khác (811)"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_asset_dispose_wizard__sale_account_id
-msgid "TK ghi nhận tiền thu thanh lý"
-msgstr "TK ghi nhận tiền thu thanh lý"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__gain_account_id
-msgid "TK thu nhập khác (711)"
-msgstr "TK thu nhập khác (711)"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__sale_account_id
-msgid "TK thu tiền (111/131)"
-msgstr "TK jue tiền (111/131)"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_list
-msgid "TK đối ứng"
-msgstr "TK đối ứng"
-
-#. module: l10n_ec_accounting_kit
 #: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_statement_import__delimiter__
 msgid "Tab"
 msgstr "Pestaña"
@@ -2459,11 +2131,6 @@ msgid "Tax ID"
 msgstr "Identificación fiscal"
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_account_config_lock_dates
-msgid "Tax Lock Date"
-msgstr "Fecha de bloqueo de impuestos"
-
-#. module: l10n_ec_accounting_kit
 #: model:ir.ui.menu,name:l10n_ec_accounting_kit.menu_tax_root
 msgid "Tax Reports"
 msgstr "Informes de impuestos"
@@ -2472,12 +2139,6 @@ msgstr "Informes de impuestos"
 #: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_search
 msgid "Ten/Ma"
 msgstr "diez/ma"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__asset_dispose_wizard__dispose_reason__scrapped
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
-msgid "Thanh lý"
-msgstr "Thanh lý"
 
 #. module: l10n_ec_accounting_kit
 #. odoo-python
@@ -2591,64 +2252,6 @@ msgid "Type of the exception activity on record."
 msgstr "Tipo de actividad de excepción registrada."
 
 #. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_dispose_wizard__asset_id
-#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_asset_production_wizard__asset_id
-msgid "Tài sản"
-msgstr "Tai sản"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_list
-msgid "Tài sản cố định"
-msgstr "Tài sản cố định"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "Tên tài khoản"
-msgstr "Tên tài khoản"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_list
-msgid "Tổng"
-msgstr "Tổng"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_list
-msgid "Tổng Có"
-msgstr "Tổng Có"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_list
-msgid "Tổng GTCL"
-msgstr "Tổng GTCL"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_list
-msgid "Tổng KH"
-msgstr "Tổng KH"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_list
-msgid "Tổng Nợ"
-msgstr "Tổng Nợ"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_list
-msgid "Tổng nguyên giá"
-msgstr "Tổng nguyên giá"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "Từ"
-msgstr "Từ"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_wizard__date_from
-msgid "Từ ngày"
-msgstr "Từ ngày"
-
-#. module: l10n_ec_accounting_kit
 #: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_reconciliation_result__state__unmatched
 msgid "Unmatched"
 msgstr "Sin par"
@@ -2700,43 +2303,6 @@ msgid "Wizard"
 msgstr "Mago"
 
 #. module: l10n_ec_accounting_kit
-#: model:ir.model,name:l10n_ec_accounting_kit.model_asset_production_wizard
-msgid "Wizard ghi KH theo sản lượng"
-msgstr "Asistente ghi KH theo sản lượng"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model,name:l10n_ec_accounting_kit.model_general_journal_wizard
-msgid "Wizard mở Sổ nhật ký chung"
-msgstr "Asistente mở Sổ nhật ký chung"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.model,name:l10n_ec_accounting_kit.model_asset_dispose_wizard
-msgid "Wizard thanh lý TSCĐ"
-msgstr "Mago gracias lý TSCĐ"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_wizard_form
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_wizard_form
-msgid "Xem báo cáo"
-msgstr "Xem báo cáo"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_wizard_form
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_wizard_form
-msgid "Xuất Excel"
-msgstr "Excel"
-
-#. module: l10n_ec_accounting_kit
-#: model:ir.actions.report,name:l10n_ec_accounting_kit.action_report_financial_pdf
-msgid "Xuất PDF"
-msgstr "PDF"
-
-#. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_dispose_wizard_form
-msgid "Xác nhận thanh lý"
-msgstr "Xác nhận thanh lý"
-
-#. module: l10n_ec_accounting_kit
 #: model:ir.model.fields.selection,name:l10n_ec_accounting_kit.selection__bank_statement_import__date_format__%y-%m-%d
 msgid "YYYY-MM-DD"
 msgstr "AAAA-MM-DD"
@@ -2759,49 +2325,69 @@ msgid "wizard_id"
 msgstr "asistente_id"
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "ĐK Có"
-msgstr "ĐK Có"
+msgid "Imported bank statement lines (%d)"
+msgstr "Líneas de extracto bancario importadas (%d)"
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "ĐK Nợ"
-msgstr "ĐK Nợ"
+msgid "Reconciled %(reconciled)d/%(total)d lines."
+msgstr "Conciliadas %(reconciled)d/%(total)d líneas."
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_wizard_form
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_wizard_form
-msgid "Đóng"
-msgstr "Đóng"
+msgid "%s: no open receivable/payable line found."
+msgstr "%s: no se encontró una línea por cobrar/pagar abierta."
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_asset_form
-msgid "Đưa về dự thảo"
-msgstr "Đưa về dự thảo"
+msgid "No matched lines to reconcile."
+msgstr "No hay coincidencias para conciliar."
 
 #. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,field_description:l10n_ec_accounting_kit.field_general_journal_wizard__date_to
-msgid "Đến ngày"
-msgstr "Đến ngày"
+msgid "Cannot create Excel file."
+msgstr "No se puede crear el archivo Excel."
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_wizard_form
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_summary_ledger_wizard_form
-msgid "Để trống = tất cả"
-msgstr "Để trống = tất cả"
+msgid "Cannot create Excel file. Missing openpyxl library."
+msgstr "No se puede crear el archivo Excel. Falta la librería openpyxl."
 
 #. module: l10n_ec_accounting_kit
-#: model:ir.model.fields,help:l10n_ec_accounting_kit.field_general_journal_wizard__journal_ids
-msgid "Để trống để lấy tất cả"
-msgstr "Để trống để lấy tất cả"
+msgid "No data to export."
+msgstr "No hay datos para exportar."
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.view_partner_detail_ledger_search
-msgid "Đối tác"
-msgstr "Đối tác"
+msgid "openpyxl library required for Excel export."
+msgstr "Se requiere la librería openpyxl para exportar a Excel."
 
 #. module: l10n_ec_accounting_kit
-#: model_terms:ir.ui.view,arch_db:l10n_ec_accounting_kit.report_financial_pdf_document
-msgid "đến"
-msgstr "đến"
+msgid "Dispose"
+msgstr "Disponer"
+
+#. module: l10n_ec_accounting_kit
+msgid "Set to Draft"
+msgstr "Volver a Borrador"
+
+#. module: l10n_ec_accounting_kit
+msgid "Entries"
+msgstr "Asientos"
+
+#. module: l10n_ec_accounting_kit
+msgid "Document No."
+msgstr "Nº de Documento"
+
+#. module: l10n_ec_accounting_kit
+msgid "Journals"
+msgstr "Diarios"
+
+#. module: l10n_ec_accounting_kit
+msgid "Leave empty to include all journals"
+msgstr "Dejar vacío para incluir todos los diarios"
+
+#. module: l10n_ec_accounting_kit
+msgid "General Journal Wizard"
+msgstr "Asistente de Diario General"
+
+#. module: l10n_ec_accounting_kit
+msgid "Prepaid Expense Code"
+msgstr "Código de Gasto Prepagado"
+
+#. module: l10n_ec_accounting_kit
+msgid "Maximum difference between the bank line and the invoice"
+msgstr "Diferencia máxima entre la línea bancaria y la factura"

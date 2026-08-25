@@ -2,7 +2,7 @@ from odoo import models, fields, api, _
 from odoo.exceptions import UserError
 
 
-class VnAssetDisposeWizard(models.TransientModel):
+class AssetDisposeWizard(models.TransientModel):
     _name = 'asset.dispose.wizard'
     _description = 'Fixed Asset Disposal Wizard'
 
@@ -53,7 +53,7 @@ class VnAssetDisposeWizard(models.TransientModel):
 
         move_lines = []
 
-        # Nợ TK hao mòn lũy kế (214x)
+        # Debit accumulated depreciation account (214x)
         if accumulated > 0:
             move_lines.append((0, 0, {
                 'name': f'Asset - {asset.name}',
@@ -62,7 +62,7 @@ class VnAssetDisposeWizard(models.TransientModel):
                 'credit': 0,
             }))
 
-        # Nợ Other Expense Account (811) = giá trị còn lại
+        # Debit other expense account (811) with remaining book value
         if nbv > 0:
             move_lines.append((0, 0, {
                 'name': f'Residual Value - {asset.name}',
@@ -71,7 +71,7 @@ class VnAssetDisposeWizard(models.TransientModel):
                 'credit': 0,
             }))
 
-        # Có TK nguyên giá (211x)
+        # Credit asset cost account (211x)
         move_lines.append((0, 0, {
             'name': f'Asset Disposal - {asset.name}',
             'account_id': asset.asset_account_id.id,
@@ -79,20 +79,20 @@ class VnAssetDisposeWizard(models.TransientModel):
             'credit': asset.original_value,
         }))
 
-        # Thu thanh lý (nếu có bán)
+        # Disposal proceeds (if sold)
         if self.sale_value > 0:
             if not self.sale_account_id or not self.gain_account_id:
                 raise UserError(_(
                     'Please select Cash/Receivable Account and Other Income Account when there is proceeds from disposal.'
                 ))
-            # Nợ TK tiền/phải thu (111/131)
+            # Debit cash/receivable account (111/131)
             move_lines.append((0, 0, {
                 'name': f'Sale Proceeds - {asset.name}',
                 'account_id': self.sale_account_id.id,
                 'debit': self.sale_value,
                 'credit': 0,
             }))
-            # Có Other Income Account (711)
+            # Credit other income account (711)
             move_lines.append((0, 0, {
                 'name': f'Gain on Disposal - {asset.name}',
                 'account_id': self.gain_account_id.id,
@@ -103,7 +103,7 @@ class VnAssetDisposeWizard(models.TransientModel):
         move = self.env['account.move'].create({
             'journal_id': asset.journal_id.id,
             'date': self.dispose_date,
-            'ref': f'Scrapped {asset.code} - {asset.name}',
+            'ref': f'{dict(self._fields["dispose_reason"].selection)[self.dispose_reason]} {asset.code} - {asset.name}',
             'move_type': 'entry',
             'line_ids': move_lines,
         })
@@ -162,7 +162,7 @@ class AssetProductionWizard(models.TransientModel):
         line = self.env['asset.depreciation.line'].create({
             'asset_id': asset.id,
             'sequence': seq,
-            'name': f'KH sản lượng kỳ {seq} (SL: {self.production_qty:,.0f})',
+            'name': f'Production depreciation period {seq} (Qty: {self.production_qty:,.0f})',
             'depreciation_date': self.depreciation_date,
             'amount': self.amount,
             'cumulative_amount': new_cumulative,

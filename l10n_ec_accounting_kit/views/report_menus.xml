@@ -63,7 +63,7 @@
     </record>
 
     <record id="action_financial_report_cash_flow" model="ir.actions.act_window">
-        <field name="name">Cash Flow Statement (B03-DN)</field>
+        <field name="name">Cash Flow Statement</field>
         <field name="res_model">financial.report.wizard</field>
         <field name="view_mode">form</field>
         <field name="target">new</field>
@@ -115,7 +115,7 @@
               action="action_financial_report_cash_flow"
               sequence="45"/>
 
-    <!-- Parent group: Công nợ đối tác -->
+    <!-- Parent group: partner debt reports -->
     <menuitem id="menu_partner_reports_root"
               name="Partner Reports"
               parent="account.menu_finance_reports"

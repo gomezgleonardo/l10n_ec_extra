@@ -1,7 +1,8 @@
 import base64
 import io
 
-from odoo import api, fields, models, tools
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 try:
     import openpyxl
@@ -60,6 +61,25 @@ class FinancialReport(models.TransientModel):
     _name = "financial.report"
     _description = "Financial Report"
 
+    # Standard Odoo account type -> (inflow line code, outflow line code)
+    CASH_FLOW_TYPE_LINES = {
+        'asset_receivable': ('01', '01'),
+        'income': ('01', '07'),
+        'income_other': ('01', '07'),
+        'liability_payable': ('06', '02'),
+        'asset_current': ('06', '02'),
+        'asset_prepayments': ('06', '02'),
+        'expense': ('06', '02'),
+        'expense_direct_cost': ('06', '02'),
+        'expense_depreciation': ('06', '07'),
+        'asset_fixed': ('22', '21'),
+        'asset_non_current': ('26', '25'),
+        'equity': ('31', '32'),
+        'equity_unaffected': ('31', '32'),
+        'liability_non_current': ('33', '34'),
+        'off_balance': ('06', '07'),
+    }
+
     name = fields.Char(string="Report Name")
     report_type = fields.Selection(
         [
@@ -70,7 +90,7 @@ class FinancialReport(models.TransientModel):
             ("aged_receivable", "Aged Receivables"),
             ("aged_payable", "Aged Payables"),
             ("partner_ledger", "Partner Ledger"),
-            ("cash_flow", "Cash Flow Report (B03-DN)"),
+            ("cash_flow", "Cash Flow Statement (Direct Method)"),
         ],
         string="Report Type",
     )
@@ -89,12 +109,22 @@ class FinancialReport(models.TransientModel):
     def _get_company_id(self):
         return self.company_id.id or self.env.company.id
 
+    def _get_company_code_key(self):
+        company = self.company_id or self.env.company
+        return str(company.root_id.id)
+
+    def _get_name_lang(self):
+        return self.env.lang or 'en_US'
+
     def generate_profit_loss(self):
         self.ensure_one()
         self.line_ids.unlink()
         company_id = self._get_company_id()
+        code_key = self._get_company_code_key()
+        lang = self._get_name_lang()
         lines = []
         seq = 0
+        section_totals = {}
 
         # Income accounts
         total_income = 0
@@ -106,8 +136,8 @@ class FinancialReport(models.TransientModel):
                 types_str = ",".join(f"'{t}'" for t in account_types)
                 self.env.cr.execute(f"""
                     SELECT aa.id,
-                           aa.code_store->>'1' AS code,
-                           aa.name->>'vi_VN' AS name_vi,
+                           aa.code_store->>%s AS code,
+                           aa.name->>%s AS name_lang,
                            aa.name->>'en_US' AS name_en,
                            COALESCE(SUM(aml.balance), 0) AS balance
                     FROM account_account aa
@@ -120,14 +150,14 @@ class FinancialReport(models.TransientModel):
                     WHERE aa.account_type IN ({types_str})
                     GROUP BY aa.id, aa.code_store, aa.name
                     HAVING COALESCE(SUM(aml.balance), 0) != 0
-                    ORDER BY aa.code_store->>'1'
-                """, (company_id, self.date_from, self.date_to))
+                    ORDER BY aa.code_store->>%s
+                """, (code_key, lang, company_id, self.date_from, self.date_to, code_key))
                 rows = self.env.cr.fetchall()
                 for row in rows:
                     seq += 1
                     balance = row[4]
                     # Income is credit (negative balance), show as positive
-                    display = -balance if section == "Doanh thu" else balance
+                    display = -balance if section == "Revenue" else balance
                     section_total += display
                     lines.append({
                         "report_id": self.id,
@@ -139,6 +169,7 @@ class FinancialReport(models.TransientModel):
                     })
             if section == "Revenue":
                 total_income = section_total
+            section_totals[section] = section_total
             lines.append({
                 "report_id": self.id,
                 "sequence": section_seq,
@@ -150,18 +181,8 @@ class FinancialReport(models.TransientModel):
 
         # Net profit line
         seq += 1
-        total_expense = sum(
-            l["balance"] for l in lines
-            if l.get("level") == 2 and l["sequence"] > sum(
-                1 for s in ACCOUNT_TYPE_GROUPS["profit_loss"]["Doanh thu"].values()
-                for _ in s
-            )
-        )
-        # Recalculate properly
-        income_lines = [l for l in lines if l.get("level") == 1 and "Doanh thu" in l["name"]]
-        expense_lines = [l for l in lines if l.get("level") == 1 and "Chi phí" in l["name"]]
-        net_income = (income_lines[0]["balance"] if income_lines else 0) - (
-            expense_lines[0]["balance"] if expense_lines else 0
+        net_income = (
+            section_totals.get("Revenue", 0) - section_totals.get("Expenses", 0)
         )
         lines.append({
             "report_id": self.id,
@@ -178,6 +199,8 @@ class FinancialReport(models.TransientModel):
         self.ensure_one()
         self.line_ids.unlink()
         company_id = self._get_company_id()
+        code_key = self._get_company_code_key()
+        lang = self._get_name_lang()
         lines = []
         seq = 0
 
@@ -189,8 +212,8 @@ class FinancialReport(models.TransientModel):
                 types_str = ",".join(f"'{t}'" for t in account_types)
                 self.env.cr.execute(f"""
                     SELECT aa.id,
-                           aa.code_store->>'1' AS code,
-                           aa.name->>'vi_VN' AS name_vi,
+                           aa.code_store->>%s AS code,
+                           aa.name->>%s AS name_lang,
                            aa.name->>'en_US' AS name_en,
                            COALESCE(SUM(aml.balance), 0) AS balance
                     FROM account_account aa
@@ -202,14 +225,14 @@ class FinancialReport(models.TransientModel):
                     WHERE aa.account_type IN ({types_str})
                     GROUP BY aa.id, aa.code_store, aa.name
                     HAVING COALESCE(SUM(aml.balance), 0) != 0
-                    ORDER BY aa.code_store->>'1'
-                """, (company_id, self.date_to))
+                    ORDER BY aa.code_store->>%s
+                """, (code_key, lang, company_id, self.date_to, code_key))
                 rows = self.env.cr.fetchall()
                 for row in rows:
                     seq += 1
                     balance = row[4]
                     # Assets: debit = positive; Liabilities/Equity: credit = positive
-                    display = balance if section == "Tài sản" else -balance
+                    display = balance if section == "Assets" else -balance
                     section_total += display
                     lines.append({
                         "report_id": self.id,
@@ -234,11 +257,13 @@ class FinancialReport(models.TransientModel):
         self.ensure_one()
         self.line_ids.unlink()
         company_id = self._get_company_id()
+        code_key = self._get_company_code_key()
+        lang = self._get_name_lang()
 
         self.env.cr.execute("""
             SELECT aa.id,
-                   aa.code_store->>'1' AS code,
-                   aa.name->>'vi_VN' AS name_vi,
+                   aa.code_store->>%s AS code,
+                   aa.name->>%s AS name_lang,
                    aa.name->>'en_US' AS name_en,
                    COALESCE(SUM(CASE WHEN aml.date < %s THEN aml.debit ELSE 0 END), 0) AS init_debit,
                    COALESCE(SUM(CASE WHEN aml.date < %s THEN aml.credit ELSE 0 END), 0) AS init_credit,
@@ -253,13 +278,15 @@ class FinancialReport(models.TransientModel):
                 AND aml.company_id = %s
             GROUP BY aa.id, aa.code_store, aa.name
             HAVING COALESCE(SUM(aml.debit), 0) != 0 OR COALESCE(SUM(aml.credit), 0) != 0
-            ORDER BY aa.code_store->>'1'
+            ORDER BY aa.code_store->>%s
         """, (
+            code_key, lang,
             self.date_from, self.date_from,
             self.date_from, self.date_to,
             self.date_from, self.date_to,
             self.date_to, self.date_to,
             company_id,
+            code_key,
         ))
 
         lines = []
@@ -308,18 +335,20 @@ class FinancialReport(models.TransientModel):
         self.ensure_one()
         self.line_ids.unlink()
         company_id = self._get_company_id()
+        code_key = self._get_company_code_key()
+        lang = self._get_name_lang()
 
         self.env.cr.execute("""
-            SELECT aa.code_store->>'1' AS code,
-                   aa.name->>'vi_VN' AS name_vi,
+            SELECT aa.code_store->>%s AS code,
+                   aa.name->>%s AS name_lang,
                    aa.name->>'en_US' AS name_en,
-                   aml.date,
-                   am.name AS move_name,
-                   rp.name AS partner,
-                   aml.name AS label,
-                   aml.debit,
-                   aml.credit,
-                   aml.balance
+                    aml.date,
+                    am.name AS move_name,
+                    rp.name AS partner,
+                    aml.name AS label,
+                    aml.debit,
+                    aml.credit,
+                    aml.balance
             FROM account_move_line aml
             JOIN account_account aa ON aa.id = aml.account_id
             JOIN account_move am ON am.id = aml.move_id
@@ -328,8 +357,8 @@ class FinancialReport(models.TransientModel):
               AND aml.company_id = %s
               AND aml.date >= %s
               AND aml.date <= %s
-            ORDER BY aa.code_store->>'1', aml.date, aml.id
-        """, (company_id, self.date_from, self.date_to))
+            ORDER BY aa.code_store->>%s, aml.date, aml.id
+        """, (code_key, lang, company_id, self.date_from, self.date_to, code_key))
 
         lines = []
         seq = 0
@@ -442,7 +471,7 @@ class FinancialReport(models.TransientModel):
             lines.append({
                 "report_id": self.id,
                 "sequence": seq,
-                "name": f"Tổng: {current_partner}",
+                "name": f"Total: {current_partner}",
                 "balance": sum(partner_totals.values()),
                 "debit": partner_totals.get("not_due", 0),
                 "credit": partner_totals.get("0_30", 0),
@@ -487,23 +516,24 @@ class FinancialReport(models.TransientModel):
         self.ensure_one()
         self.line_ids.unlink()
         company_id = self._get_company_id()
+        code_key = self._get_company_code_key()
 
         partner_filter = ""
-        params = [company_id, self.date_from, self.date_to]
+        params = [code_key, company_id, self.date_from, self.date_to]
         if self.partner_id:
             partner_filter = "AND aml.partner_id = %s"
             params.append(self.partner_id.id)
 
         self.env.cr.execute(f"""
             SELECT rp.name AS partner_name,
-                   aa.code_store->>'1' AS code,
-                   aml.date,
-                   am.name AS move_name,
-                   aml.name AS label,
-                   aml.debit,
-                   aml.credit,
-                   aml.balance,
-                   aml.amount_residual
+                   aa.code_store->>%s AS code,
+                    aml.date,
+                    am.name AS move_name,
+                    aml.name AS label,
+                    aml.debit,
+                    aml.credit,
+                    aml.balance,
+                    aml.amount_residual
             FROM account_move_line aml
             JOIN account_account aa ON aa.id = aml.account_id
             JOIN account_move am ON am.id = aml.move_id
@@ -530,7 +560,7 @@ class FinancialReport(models.TransientModel):
                     lines.append({
                         "report_id": self.id,
                         "sequence": seq,
-                        "name": f"Tổng: {current_partner}",
+                        "name": f"Total: {current_partner}",
                         "balance": partner_total,
                         "level": 1,
                         "is_bold": True,
@@ -574,16 +604,21 @@ class FinancialReport(models.TransientModel):
 
         self.env["financial.report.line"].create(lines)
 
-    # ==================== B03-DN Cash Flow Statement ====================
+    # ==================== Cash Flow Statement ====================
 
     def generate_cash_flow(self):
-        """Generate B03-DN Cash Flow Statement (Direct Method) per VAS."""
+        """Generate direct-method Cash Flow Statement.
+
+        Works with any chart of accounts: cash detection and counterpart
+        classification rely on standard Odoo account types, not codes.
+        """
         self.ensure_one()
         self.line_ids.unlink()
         company_id = self._get_company_id()
 
-        # For all posted moves touching cash accounts (111/112/113) in the
-        # period, get non-cash counterpart lines grouped by account code.
+        # For all posted moves touching liquidity accounts (asset_cash)
+        # in the period, get non-cash counterpart lines grouped by
+        # account type.
         # net_flow = credit - debit: positive = cash inflow, negative = outflow
         self.env.cr.execute("""
             WITH cash_moves AS (
@@ -593,11 +628,9 @@ class FinancialReport(models.TransientModel):
                 WHERE aml.parent_state = 'posted'
                   AND aml.company_id = %s
                   AND aml.date >= %s AND aml.date <= %s
-                  AND (aa.code_store->>'1' LIKE '111%%'
-                       OR aa.code_store->>'1' LIKE '112%%'
-                       OR aa.code_store->>'1' LIKE '113%%')
+                  AND aa.account_type IN ('asset_cash')
             )
-            SELECT aa.code_store->>'1' AS account_code,
+            SELECT aa.account_type AS account_type,
                    SUM(aml.credit - aml.debit) AS net_flow
             FROM account_move_line aml
             JOIN account_account aa ON aa.id = aml.account_id
@@ -605,21 +638,19 @@ class FinancialReport(models.TransientModel):
             WHERE aml.parent_state = 'posted'
               AND aml.company_id = %s
               AND aml.date >= %s AND aml.date <= %s
-              AND NOT (aa.code_store->>'1' LIKE '111%%'
-                       OR aa.code_store->>'1' LIKE '112%%'
-                       OR aa.code_store->>'1' LIKE '113%%')
-            GROUP BY aa.code_store->>'1'
+              AND aa.account_type NOT IN ('asset_cash')
+            GROUP BY aa.account_type
             HAVING SUM(aml.credit - aml.debit) != 0
         """, (company_id, self.date_from, self.date_to,
               company_id, self.date_from, self.date_to))
 
-        # Classify each account code's net flow to a B03-DN line
+        # Classify each account type's net flow to a statement line
         flow_by_line = {}
-        for account_code, net_flow in self.env.cr.fetchall():
-            line_code = self._classify_cash_flow_line(account_code, net_flow)
+        for account_type, net_flow in self.env.cr.fetchall():
+            line_code = self._classify_cash_flow_line(account_type, net_flow)
             flow_by_line[line_code] = flow_by_line.get(line_code, 0) + net_flow
 
-        # Opening cash balance (111+112+113 before date_from)
+        # Opening cash balance before date_from
         self.env.cr.execute("""
             SELECT COALESCE(SUM(aml.debit - aml.credit), 0)
             FROM account_move_line aml
@@ -627,9 +658,7 @@ class FinancialReport(models.TransientModel):
             WHERE aml.parent_state = 'posted'
               AND aml.company_id = %s
               AND aml.date < %s
-              AND (aa.code_store->>'1' LIKE '111%%'
-                   OR aa.code_store->>'1' LIKE '112%%'
-                   OR aa.code_store->>'1' LIKE '113%%')
+              AND aa.account_type IN ('asset_cash')
         """, (company_id, self.date_from))
         opening_cash = self.env.cr.fetchone()[0] or 0
 
@@ -643,8 +672,8 @@ class FinancialReport(models.TransientModel):
         net_change = operating_total + investing_total + financing_total
         closing_cash = opening_cash + net_change
 
-        # B03-DN structure: (code, name, data_key, is_bold, level)
-        B03 = [
+        # Statement structure: (code, name, data_key, is_bold, level)
+        STATEMENT_LINES = [
             ("", "I. Cash flows from operating activities", None, True, 0),
             ("01", "Cash receipts from sales of goods, services and other income", "01", False, 1),
             ("02", "Cash payments for suppliers of goods and services", "02", False, 1),
@@ -685,7 +714,7 @@ class FinancialReport(models.TransientModel):
         }
 
         lines = []
-        for seq, (code, name, data_key, is_bold, level) in enumerate(B03, start=1):
+        for seq, (code, name, data_key, is_bold, level) in enumerate(STATEMENT_LINES, start=1):
             amount = 0
             if data_key in computed:
                 amount = computed[data_key]
@@ -703,54 +732,23 @@ class FinancialReport(models.TransientModel):
 
         self.env["financial.report.line"].create(lines)
 
-    def _classify_cash_flow_line(self, account_code, net_flow):
-        """Classify counterpart account's net cash flow to B03-DN line code.
+    def _classify_cash_flow_line(self, account_type, net_flow):
+        """Classify a counterpart account type's net cash flow to a
+        statement line code.
 
-        Uses VN Chart of Accounts prefix rules.
-        net_flow positive = cash inflow, negative = cash outflow.
-        Bidirectional accounts split by flow direction.
+        Uses standard Odoo account types so it works with any chart of
+        accounts. net_flow positive = cash inflow, negative = outflow.
+        Lines '03' (payroll), '04' (interest), '05' (income tax),
+        '27' (dividends received) and '36' (dividends paid) cannot be
+        identified from account types alone and stay at zero unless the
+        counterpart accounts are typed accordingly.
         """
-        code = account_code or ''
-
-        # --- Investing activities ---
-        if code[:3] in ('211', '213', '214', '217', '241'):
-            return '21' if net_flow < 0 else '22'
-        if code[:3] in ('128', '228'):
-            return '23' if net_flow < 0 else '24'
-        if code[:3] in ('221', '222', '223'):
-            return '25' if net_flow < 0 else '26'
-        if code[:3] == '515':
-            return '27'
-        if code[:3] == '711':
-            return '22'
-
-        # --- Financing activities ---
-        if code[:3] in ('411', '412', '413', '414'):
-            return '31' if net_flow > 0 else '32'
-        if code[:3] == '419':
-            return '32'
-        if code[:3] in ('341', '342', '343'):
-            return '33' if net_flow > 0 else '34'
-        if code[:3] == '421':
-            return '36'
-
-        # --- Operating activities ---
-        if code[:3] in ('131', '136', '511', '512', '521'):
-            return '01'
-        if code[:3] in ('331', '152', '153', '154', '155', '156', '157', '611'):
-            return '02'
-        if code[:3] == '334':
-            return '03'
-        if code[:3] == '635':
-            return '04'
-        if code[:3] == '333':
-            return '05'
-
-        # Default: other operating inflow/outflow
-        return '06' if net_flow > 0 else '07'
+        inflow_line, outflow_line = self.CASH_FLOW_TYPE_LINES.get(
+            account_type or '', ('06', '07'))
+        return inflow_line if net_flow > 0 else outflow_line
 
 
-class VnFinancialReportLine(models.TransientModel):
+class FinancialReportLine(models.TransientModel):
     _name = "financial.report.line"
     _description = "Financial Report Line"
     _order = "sequence"
@@ -764,28 +762,26 @@ class VnFinancialReportLine(models.TransientModel):
     date = fields.Date(string="Date")
     move_name = fields.Char(string="Document Number")
     partner_name = fields.Char(string="Partner")
-    debit = fields.Float(string="Debit", digits=(16, 0))
-    credit = fields.Float(string="Credit", digits=(16, 0))
-    balance = fields.Float(string="Balance", digits=(16, 0))
-    period_debit = fields.Float(string="Period Debit", digits=(16, 0))
-    period_credit = fields.Float(string="Period Credit", digits=(16, 0))
-    end_debit = fields.Float(string="Closing Debit", digits=(16, 0))
-    end_credit = fields.Float(string="Closing Credit", digits=(16, 0))
+    debit = fields.Float(string="Debit")
+    credit = fields.Float(string="Credit")
+    balance = fields.Float(string="Balance")
+    period_debit = fields.Float(string="Period Debit")
+    period_credit = fields.Float(string="Period Credit")
+    end_debit = fields.Float(string="Closing Debit")
+    end_credit = fields.Float(string="Closing Credit")
     level = fields.Integer(string="Level", default=2)
     is_bold = fields.Boolean(string="Bold", default=False)
 
     def action_export_excel(self):
         """Export the current report view to Excel."""
-        lines = self.search(self.env.context.get('active_domain', []), order='sequence')
+        lines = self._get_lines_to_export('report_id')
         if not lines:
-            from odoo.exceptions import UserError
-            raise UserError("Không có dữ liệu để xuất.")
+            raise UserError(_("No data to export."))
 
         report = lines[0].report_id
-        excel_data = VnFinancialReportExcelMixin.generate_excel(report, lines)
+        excel_data = FinancialReportExcelMixin.generate_excel(report, lines)
         if not excel_data:
-            from odoo.exceptions import UserError
-            raise UserError("Cannot create Excel file. Missing openpyxl library.")
+            raise UserError(_("Cannot create Excel file. Missing openpyxl library."))
 
         date_str = report.date_to.strftime("%Y%m%d") if report.date_to else "report"
         filename = f"{report.report_type}_{date_str}.xlsx"
@@ -804,18 +800,29 @@ class VnFinancialReportLine(models.TransientModel):
 
     def action_export_pdf(self):
         """Export the current report view to PDF."""
-        lines = self.search(self.env.context.get("active_domain", []), order="sequence")
+        lines = self._get_lines_to_export('report_id')
         if not lines:
-            from odoo.exceptions import UserError
-            raise UserError("No data to export.")
+            raise UserError(_("No data to export."))
 
         report = lines[0].report_id
         return self.env.ref(
-            "vn_accounting.action_report_financial_pdf"
+            "l10n_ec_accounting_kit.action_report_financial_pdf"
         ).report_action(report)
 
+    def _get_lines_to_export(self, parent_field):
+        domain = self.env.context.get('active_domain')
+        if not domain:
+            if not self:
+                return self
+            domain = [('id', 'in', self.ids)]
+        lines = self.search(domain, order='sequence')
+        parent_ids = {pid for pid in self.mapped(parent_field).ids if pid}
+        if parent_ids:
+            lines = lines.filtered(lambda l: l[parent_field].id in parent_ids)
+        return lines
 
-class VnFinancialReportExcelMixin:
+
+class FinancialReportExcelMixin:
     """Mixin providing Excel export for financial reports."""
 
     # Column definitions per report type
@@ -912,8 +919,8 @@ class VnFinancialReportExcelMixin:
             bottom=Side(style="thin", color="333333"),
         )
 
-        columns = VnFinancialReportExcelMixin.EXCEL_COLUMNS.get(
-            report.report_type, VnFinancialReportExcelMixin.EXCEL_COLUMNS["profit_loss"]
+        columns = FinancialReportExcelMixin.EXCEL_COLUMNS.get(
+            report.report_type, FinancialReportExcelMixin.EXCEL_COLUMNS["profit_loss"]
         )
 
         # Title row

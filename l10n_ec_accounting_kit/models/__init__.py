@@ -1,4 +1,3 @@
-from . import lock_date
 from . import financial_report
 from . import cash_bank_book
 from . import asset

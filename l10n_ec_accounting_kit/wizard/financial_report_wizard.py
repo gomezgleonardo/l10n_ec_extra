@@ -1,7 +1,7 @@
 from odoo import api, fields, models
 
 
-class VnFinancialReportWizard(models.TransientModel):
+class FinancialReportWizard(models.TransientModel):
     _name = "financial.report.wizard"
     _description = "Financial Report Wizard"
 

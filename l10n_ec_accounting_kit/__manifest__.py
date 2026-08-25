@@ -32,7 +32,6 @@ An add-on that adds business accounting features to Odoo Community`s accounting 
         "data/prepaid_expense_sequence.xml",
         "views/asset_views.xml",
         "views/prepaid_expense_views.xml",
-        "views/lock_date_views.xml",
         "views/cash_bank_book_views.xml",
         "wizard/bank_statement_import_views.xml",
         "wizard/financial_report_wizard_views.xml",
@@ -42,7 +41,6 @@ An add-on that adds business accounting features to Odoo Community`s accounting 
         "views/report_menus.xml",
         "views/financial_report_views.xml",
         "views/report_financial_pdf.xml",
-    
     ],
     "assets": {
         "web.assets_backend": [

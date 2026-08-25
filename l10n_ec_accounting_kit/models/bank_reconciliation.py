@@ -1,5 +1,9 @@
+import logging
+
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError
+
+_logger = logging.getLogger(__name__)
 
 
 class BankReconciliation(models.TransientModel):
@@ -24,7 +28,7 @@ class BankReconciliation(models.TransientModel):
     match_partner = fields.Boolean(string='Match by Partner', default=True,
                                    help='Prioritize invoices for partner assigned on bank line')
     tolerance = fields.Float(string='Tolerance', default=0,
-                             help='Maximum difference (VND) between bank line and invoice')
+                             help='Maximum difference between the bank line and the invoice')
     company_id = fields.Many2one('res.company', default=lambda self: self.env.company)
     result_ids = fields.One2many('bank.reconciliation.result', 'wizard_id')
     matched_count = fields.Integer(string='Matched Lines', readonly=True)
@@ -53,7 +57,7 @@ class BankReconciliation(models.TransientModel):
         matched = 0
 
         for stl in st_lines:
-            match = self._find_match(stl)
+            match, match_type = self._find_match(stl)
             vals = {
                 'wizard_id': self.id,
                 'st_line_id': stl.id,
@@ -66,14 +70,12 @@ class BankReconciliation(models.TransientModel):
                 vals['matched_move_id'] = match.id
                 vals['matched_move_name'] = match.name
                 vals['matched_amount'] = match.amount_residual
-                vals['match_type'] = vals.get('_match_type', 'amount')
+                vals['match_type'] = match_type
                 vals['state'] = 'matched'
                 matched += 1
             else:
                 vals['state'] = 'unmatched'
 
-            # Remove internal key
-            vals.pop('_match_type', None)
             results.append(vals)
 
         self.env['bank.reconciliation.result'].create(results)
@@ -93,6 +95,7 @@ class BankReconciliation(models.TransientModel):
         """Find best matching invoice/bill for a bank statement line.
 
         Priority: reference match > partner+amount > amount only
+        :return: tuple (matched move or False, match type)
         """
         Move = self.env['account.move']
         amount = st_line.amount
@@ -122,8 +125,8 @@ class BankReconciliation(models.TransientModel):
                 if self.match_amount:
                     for mv in ref_moves:
                         if abs(mv.amount_residual - abs_amount) <= self.tolerance:
-                            return mv
-                return ref_moves[0]
+                            return mv, 'ref'
+                return ref_moves[0], 'ref'
 
         # Strategy 2: Match by partner + amount
         if self.match_partner and st_line.partner_id and self.match_amount:
@@ -133,7 +136,7 @@ class BankReconciliation(models.TransientModel):
                 ('amount_residual', '<=', abs_amount + self.tolerance),
             ], order='date asc', limit=1)
             if partner_amount_moves:
-                return partner_amount_moves[0]
+                return partner_amount_moves[0], 'partner_amount'
 
         # Strategy 3: Amount only
         if self.match_amount:
@@ -142,16 +145,16 @@ class BankReconciliation(models.TransientModel):
                 ('amount_residual', '<=', abs_amount + self.tolerance),
             ], order='date asc', limit=1)
             if amount_moves:
-                return amount_moves[0]
+                return amount_moves[0], 'amount'
 
-        return False
+        return False, False
 
     def action_reconcile_matched(self):
         """Auto-reconcile all matched lines."""
         self.ensure_one()
         matched_results = self.result_ids.filtered(lambda r: r.state == 'matched' and r.matched_move_id)
         if not matched_results:
-            raise UserError("No matched lines to reconcile.")
+            raise UserError(_("No matched lines to reconcile."))
 
         reconciled = 0
         errors = []
@@ -161,19 +164,25 @@ class BankReconciliation(models.TransientModel):
                 move = result.matched_move_id
                 # Find the receivable/payable line on the invoice
                 account_types = ['asset_receivable'] if move.move_type in ('out_invoice', 'in_refund') else ['liability_payable']
-                move_line = move.line_ids.filtered(
+                move_lines = move.line_ids.filtered(
                     lambda l: l.account_id.account_type in account_types
                     and not l.reconciled
                     and l.amount_residual != 0
-                )[:1]
-                if move_line:
-                    st_line.reconcile([{'id': move_line.id}])
+                )
+                liquidity_lines, suspense_lines, other_lines = st_line._seek_for_lines()
+                to_reconcile = liquidity_lines + move_lines
+                if len(to_reconcile) >= 2:
+                    to_reconcile.reconcile()
                     result.state = 'reconciled'
                     reconciled += 1
+                else:
+                    errors.append(_('%s: no open receivable/payable line found.') % (result.payment_ref or move.name))
             except Exception as e:
+                _logger.exception("Bank reconciliation failed for statement line %s", result.st_line_id.id)
                 errors.append(f'{result.payment_ref}: {str(e)[:100]}')
 
-        msg = ("Reconciled %d/%d lines.\") % (reconciled, len(matched_results")
+        msg = _("Reconciled %(reconciled)d/%(total)d lines.",
+                reconciled=reconciled, total=len(matched_results))
         if errors:
             msg += '\n\n' + _("Errors:") + '\n'.join(errors[:10])
 

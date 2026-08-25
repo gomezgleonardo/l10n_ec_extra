@@ -1,4 +1,5 @@
-from odoo import api, fields, models, tools
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 import base64
 import io
@@ -36,11 +37,8 @@ class CashBankBook(models.TransientModel):
         self.ensure_one()
         self.line_ids.unlink()
 
-        # Determine account types based on book_type
-        if self.book_type == "cash":
-            account_types = ("asset_cash",)
-        else:
-            account_types = ("asset_cash",)
+        # Liquidity accounts (asset_cash covers both cash and bank journals)
+        account_types = ("asset_cash",)
 
         # Build journal filter
         journal_clause = ""
@@ -147,7 +145,7 @@ class CashBankBook(models.TransientModel):
         self.env["cash.bank.book.line"].create(lines)
 
 
-class VnCashBankBookLine(models.TransientModel):
+class CashBankBookLine(models.TransientModel):
     _name = "cash.bank.book.line"
     _description = "Cash/Bank Book Line"
     _order = "sequence"
@@ -160,17 +158,24 @@ class VnCashBankBookLine(models.TransientModel):
     move_name = fields.Char(string="Document Number")
     name = fields.Char(string="Description")
     partner_name = fields.Char(string="Partner")
-    debit = fields.Float(string="Debit", digits=(16, 0))
-    credit = fields.Float(string="Credit", digits=(16, 0))
-    balance = fields.Float(string="Balance", digits=(16, 0))
+    debit = fields.Float(string="Debit")
+    credit = fields.Float(string="Credit")
+    balance = fields.Float(string="Balance")
     is_bold = fields.Boolean(default=False)
 
     def action_export_excel(self):
         """Export cash/bank book to Excel."""
-        lines = self.search(self.env.context.get("active_domain", []), order="sequence")
+        domain = self.env.context.get('active_domain')
+        if not domain:
+            if not self:
+                raise UserError(_("Cannot create Excel file."))
+            domain = [('id', 'in', self.ids)]
+        lines = self.search(domain, order='sequence')
+        parent_ids = {pid for pid in self.mapped('book_id').ids if pid}
+        if parent_ids:
+            lines = lines.filtered(lambda l: l.book_id.id in parent_ids)
         if not lines or openpyxl is None:
-            from odoo.exceptions import UserError
-            raise UserError("Cannot create Excel file.")
+            raise UserError(_("Cannot create Excel file."))
 
         book = lines[0].book_id
         wb = openpyxl.Workbook()

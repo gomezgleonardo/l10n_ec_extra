@@ -68,13 +68,13 @@
                     <button name="action_post_depreciation" string="Post Depreciation up to Today"
                             type="object" class="btn-primary"
                             invisible="state != 'open'"/>
-                    <button name="action_open_dispose_wizard" string="Thanh lý"
+                    <button name="action_open_dispose_wizard" string="Dispose"
                             type="object" class="btn-warning"
                             invisible="state not in ('open', 'close')"/>
-                    <button name="action_open_production_wizard" string="Ghi KH sản lượng"
+                    <button name="action_open_production_wizard" string="Record Production Depreciation"
                             type="object" class="btn-secondary"
                             invisible="state != 'open' or method != 'production'"/>
-                    <button name="action_set_to_draft" string="Đưa về dự thảo"
+                    <button name="action_set_to_draft" string="Set to Draft"
                             type="object" class="btn-link"
                             invisible="state != 'open'"/>
                     <field name="state" widget="statusbar"
@@ -86,7 +86,7 @@
                                 class="oe_stat_button" icon="fa-book"
                                 invisible="posted_count == 0">
                             <field name="posted_count" widget="statinfo"
-                                   string="Bút toán"/>
+                                   string="Entries"/>
                         </button>
                     </div>
                     <div class="oe_title">
@@ -141,7 +141,7 @@
                                 <list string="Depreciation Schedule" editable="bottom"
                                       decoration-success="move_id"
                                       decoration-muted="not move_id">
-                                    <field name="sequence" string="STT"/>
+                                    <field name="sequence" string="No."/>
                                     <field name="name"/>
                                     <field name="depreciation_date"/>
                                     <field name="amount" sum="Total"/>
@@ -172,7 +172,7 @@
         <field name="name">asset.list</field>
         <field name="model">asset</field>
         <field name="arch" type="xml">
-            <list string="Tài sản cố định"
+            <list string="Fixed Assets"
                   decoration-success="state == 'open'"
                   decoration-muted="state == 'disposed'"
                   decoration-warning="state == 'close'">
@@ -180,9 +180,9 @@
                 <field name="name"/>
                 <field name="category_id"/>
                 <field name="asset_type"/>
-                <field name="original_value" sum="Tổng nguyên giá"/>
-                <field name="accumulated_depreciation" sum="Tổng KH"/>
-                <field name="book_value" sum="Tổng GTCL"/>
+                <field name="original_value" sum="Total Original Value"/>
+                <field name="accumulated_depreciation" sum="Total Depreciation"/>
+                <field name="book_value" sum="Total Book Value"/>
                 <field name="purchase_date"/>
                 <field name="start_date" optional="hide"/>
                 <field name="method"/>
@@ -203,25 +203,25 @@
         <field name="model">asset</field>
         <field name="arch" type="xml">
             <search>
-                <field name="name" string="Ten/Ma"/>
+                <field name="name" string="Name/Code"/>
                 <field name="code"/>
                 <field name="partner_id"/>
                 <field name="category_id"/>
                 <separator/>
-                <filter name="filter_draft" string="Du thao"
+                <filter name="filter_draft" string="Draft"
                         domain="[('state','=','draft')]"/>
-                <filter name="filter_open" string="Dang su dung"
+                <filter name="filter_open" string="In Use"
                         domain="[('state','=','open')]"/>
-                <filter name="filter_close" string="Da KH het"
+                <filter name="filter_close" string="Fully Depreciated"
                         domain="[('state','=','close')]"/>
-                <filter name="filter_disposed" string="Da thanh ly"
+                <filter name="filter_disposed" string="Disposed"
                         domain="[('state','=','disposed')]"/>
                 <separator/>
-                <filter name="filter_tangible" string="Huu hinh"
+                <filter name="filter_tangible" string="Tangible"
                         domain="[('asset_type','=','tangible')]"/>
-                <filter name="filter_intangible" string="Vo hinh"
+                <filter name="filter_intangible" string="Intangible"
                         domain="[('asset_type','=','intangible')]"/>
-                <filter name="filter_finance_lease" string="Thue tai chinh"
+                <filter name="filter_finance_lease" string="Finance Lease"
                         domain="[('asset_type','=','finance_lease')]"/>
             </search>
         </field>
@@ -262,7 +262,7 @@
                 <footer>
                     <button name="action_dispose" string="Confirmation of Liquidation"
                             type="object" class="btn-primary btn-danger"/>
-                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>
         </field>
@@ -286,16 +286,16 @@
                     </group>
                 </group>
                 <footer>
-                    <button name="action_confirm" string="Ghi nhận khấu hao"
+                    <button name="action_confirm" string="Record Depreciation"
                             type="object" class="btn-primary"/>
-                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>
         </field>
     </record>
 
     <!-- =================== Actions =================== -->
-    <record id="action_vn_asset" model="ir.actions.act_window">
+    <record id="action_asset" model="ir.actions.act_window">
         <field name="name">Assets</field>
         <field name="res_model">asset</field>
         <field name="view_mode">list,form</field>
@@ -308,14 +308,14 @@
         </field>
     </record>
 
-    <record id="action_vn_asset_category" model="ir.actions.act_window">
+    <record id="action_asset_category" model="ir.actions.act_window">
         <field name="name">Asset Categories</field>
         <field name="res_model">asset.category</field>
         <field name="view_mode">list,form</field>
     </record>
 
     <!-- =================== Menus =================== -->
-    <!-- Parent menu: Tài sản cố định under Invoicing (top level) -->
+    <!-- Parent menu: Fixed Assets under Invoicing (top level) -->
     <menuitem id="menu_asset_root"
         name="Assets"
         parent="account.menu_finance"
@@ -324,12 +324,12 @@
     <menuitem id="menu_asset_list"
         name="Asset List"
         parent="menu_asset_root"
-        action="action_vn_asset"
+        action="action_asset"
         sequence="1"/>
 
     <menuitem id="menu_asset_category"
         name="Asset Categories"
         parent="menu_asset_root"
-        action="action_vn_asset_category"
+        action="action_asset_category"
         sequence="10"/>
 </odoo>

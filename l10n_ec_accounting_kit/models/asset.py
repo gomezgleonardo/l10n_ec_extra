@@ -433,7 +433,7 @@ class Asset(models.Model):
         self.env['asset.depreciation.line'].create(lines_vals)
 
 
-class VnAssetDepreciationLine(models.Model):
+class AssetDepreciationLine(models.Model):
     _name = 'asset.depreciation.line'
     _description = 'Fixed Asset Depreciation Line'
     _order = 'depreciation_date, sequence'

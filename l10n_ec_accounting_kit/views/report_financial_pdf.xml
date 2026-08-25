@@ -165,7 +165,7 @@
     <template id="report_financial_pdf">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">
-                <t t-call="vn_accounting.report_financial_pdf_document"/>
+                <t t-call="l10n_ec_accounting_kit.report_financial_pdf_document"/>
             </t>
         </t>
     </template>
@@ -175,8 +175,8 @@
         <field name="name">Export PDF</field>
         <field name="model">financial.report</field>
         <field name="report_type">qweb-pdf</field>
-        <field name="report_name">vn_accounting.report_financial_pdf</field>
-        <field name="report_file">vn_accounting.report_financial_pdf</field>
+        <field name="report_name">l10n_ec_accounting_kit.report_financial_pdf</field>
+        <field name="report_file">l10n_ec_accounting_kit.report_financial_pdf</field>
     </record>
 
 </odoo>
